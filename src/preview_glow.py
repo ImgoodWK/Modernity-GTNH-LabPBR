@@ -397,7 +397,7 @@ def build_html(cards, hero, px):
 
     html = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>GTNH PBR &mdash; emissive preview</title>
+<title>Modernity LabPBR &mdash; emissive preview</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b0d10;color:#dfe4ea;
@@ -449,7 +449,7 @@ figcaption{position:absolute;left:4px;bottom:4px;font-size:9.5px;color:#cdd6e0;
 footer{max-width:1400px;margin:0 auto;padding:8px 28px 50px;color:#5f6b78;font-size:12px}
 </style></head><body>
 <header>
-<h1>Emissive preview &middot; GTNH PBR</h1>
+<h1>Emissive preview &middot; Modernity LabPBR</h1>
 <p class="lead">Left is the albedo with the emissive term off; right is the same sprite under
 <b>10%% ambient light</b> with emission applied at the real intensity. Nothing here is
 guessed: each number comes from the alpha channel of the matching <code>_s</code>, decoded

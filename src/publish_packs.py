@@ -5,10 +5,10 @@ Nothing is re-encoded here — only the package shell changes: ``pack.mcmeta``,
 ``pack.png`` and ``pbr-build.json`` are written, the PNG payload is copied
 through byte for byte.
 
-    build/Normals.zip    -> GTNH-PBR-Normals-1.0.0.zip
-    build/Metals.zip     -> GTNH-PBR-Metals-1.0.0.zip
-    build/Emissive.zip   -> GTNH-PBR-Emissive-2.1.0.zip
-    (all three stacked)  -> GTNH-PBR-Full-1.0.0.zip
+    build/Normals.zip    -> Modernity-GTNH-LabPBR-Normals-1.0.0.zip
+    build/Metals.zip     -> Modernity-GTNH-LabPBR-Metals-1.0.0.zip
+    build/Emissive.zip   -> Modernity-GTNH-LabPBR-Emissive-2.1.0.zip
+    (all three stacked)  -> Modernity-GTNH-LabPBR-Full-1.0.0.zip
 
 Usage
     python src/publish_packs.py [--go]
@@ -26,14 +26,14 @@ ROOT = os.environ.get('GTNH_ROOT') or os.getcwd()  # run from the instance root
 RP = os.path.join(ROOT, 'resourcepacks')
 DIST = RP
 
-BRAND = '\u00a7bGTNH PBR\u00a7r '
+BRAND = '\u00a7bModernity LabPBR\u00a7r '
 
 PACKS = [
-    ('Normals.zip', 'GTNH-PBR-Normals-1.0.0.zip',
+    ('Normals.zip', 'Modernity-GTNH-LabPBR-Normals-1.0.0.zip',
      '\u00a77Normals\u00a7r \u00a78v1.0.0\u00a7r', 'normals'),
-    ('Metals.zip', 'GTNH-PBR-Metals-1.0.0.zip',
+    ('Metals.zip', 'Modernity-GTNH-LabPBR-Metals-1.0.0.zip',
      '\u00a77Metals\u00a7r \u00a78v1.0.0\u00a7r', 'metals'),
-    ('Emissive.zip', 'GTNH-PBR-Emissive-2.1.0.zip',
+    ('Emissive.zip', 'Modernity-GTNH-LabPBR-Emissive-2.1.0.zip',
      '\u00a77Emissive\u00a7r \u00a78v2.1.0\u00a7r', 'emissive'),
 ]
 
@@ -176,7 +176,7 @@ def mcmeta(desc, version):
 def build_meta(desc, version, counts, extra=None):
     """Machine-readable build metadata. Minecraft ignores it; humans can diff it."""
     d = {
-        'name': 'GTNH PBR ' + desc.replace('\u00a77', '').replace('\u00a7r', '')
+        'name': 'Modernity LabPBR ' + desc.replace('\u00a77', '').replace('\u00a7r', '')
                                  .replace('\u00a78', '').strip(),
         'version': version,
         'pack_format': 1,
@@ -222,7 +222,9 @@ def merge_full(old, out):
     seen = {}
     for z in (zn, zm, ze):
         for n in z.namelist():
-            if not n.endswith('.png'):
+            # pack.png and pbr-build.json are rewritten below; carrying the
+            # module copies over would put the same entry in the zip twice.
+            if not n.endswith('.png') or n == 'pack.png':
                 continue
             if n not in seen:
                 order.append(n)
@@ -258,7 +260,7 @@ def main(go=False):
         for src, dst, desc, key in PACKS:
             z = zipfile.ZipFile(olds[key])
             print('%-42s -> %-34s %6d entries' % (src, dst, len(z.namelist())))
-        print('combined pack would be %s' % os.path.join(DIST, 'GTNH-PBR-Full-1.0.0.zip'))
+        print('combined pack would be %s' % os.path.join(DIST, 'Modernity-GTNH-LabPBR-Full-1.0.0.zip'))
         return
 
     # 1. Module packs: payload untouched, only the shell is written.
@@ -275,15 +277,15 @@ def main(go=False):
             zo.writestr('pbr-build.json', build_meta(desc, ver, {
                 'normal': nn, 'specular': ns, 'files': len(zin.namelist())}))
             for n in zin.namelist():
-                if n in ('pack.mcmeta', 'pack.png'):
+                if n in ('pack.mcmeta', 'pack.png', 'pbr-build.json'):
                     continue
                 zo.writestr(n, zin.read(n))
         print('wrote %s  %.1f MB' % (dst, os.path.getsize(outp) / 1048576))
 
     # 2. Combined pack.
-    outp = os.path.join(DIST, 'GTNH-PBR-Full-1.0.0.zip')
+    outp = os.path.join(DIST, 'Modernity-GTNH-LabPBR-Full-1.0.0.zip')
     m, mo, eo = merge_full(olds, outp)
-    print('wrote GTNH-PBR-Full-1.0.0.zip  %.1f MB  from Normals %d / Metals %d / Emissive %d'
+    print('wrote Modernity-GTNH-LabPBR-Full-1.0.0.zip  %.1f MB  from Normals %d / Metals %d / Emissive %d'
           % (os.path.getsize(outp) / 1048576, m, mo, eo))
 
 

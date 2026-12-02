@@ -663,7 +663,7 @@ def main(go=False, preview=False):
         inherit.append(base_pack)
     if os.path.isdir(RP):
         for f in sorted(os.listdir(RP)):
-            if f.startswith('GTNH-PBR-Emissive') and f.endswith('.zip'):
+            if f.startswith('Modernity-GTNH-LabPBR-Emissive') and f.endswith('.zip'):
                 inherit.append(os.path.join(RP, f))
     have = set(rel[:-4] + '_s.png' for rel, _w, _f, _k in work)
     extra = {}
@@ -680,7 +680,7 @@ def main(go=False, preview=False):
     with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as zo:
         zo.writestr('pack.mcmeta', json.dumps({'pack': {
             'pack_format': 1,
-            'description': '\u00a7bGTNH PBR\u00a7r \u00a77Emissive\u00a7r'}},
+            'description': '\u00a7bModernity LabPBR\u00a7r \u00a77Emissive\u00a7r'}},
             ensure_ascii=False, indent=2))
         for rel, w, field, kind in work:
             src = rel[:-4] + '_s.png'

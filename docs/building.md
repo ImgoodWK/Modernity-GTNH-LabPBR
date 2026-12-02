@@ -23,7 +23,7 @@ Run every command **from the instance root** (the folder that contains `mods/`),
 python src/build_normals.py --go     # → build/Normals.zip      23,789 _n + 23,684 _s
 python src/build_metals.py  --go     # → build/Metals.zip        5,144 _s
 python src/build_emissive.py --go    # → build/Emissive.zip        939 _s
-python src/publish_packs.py --go     # → resourcepacks/GTNH-PBR-*.zip  (adds pack.mcmeta + pack.png)
+python src/publish_packs.py --go     # → resourcepacks/Modernity-GTNH-LabPBR-*.zip  (adds pack.mcmeta + pack.png)
 ```
 
 `build_normals.py` is the pairing stage: it needs the base maps at 16, 32 and
@@ -31,7 +31,7 @@ python src/publish_packs.py --go     # → resourcepacks/GTNH-PBR-*.zip  (adds p
 picks the variant closest to each albedo's real width. It fails loudly if
 `normals-32x.zip` is missing, because that one is the path list.
 
-`publish_packs.py` also produces `GTNH-PBR-Full-1.0.0.zip` by stacking the three modules in priority order.
+`publish_packs.py` also produces `Modernity-GTNH-LabPBR-Full-1.0.0.zip` by stacking the three modules in priority order.
 
 Drop `--go` on any step to get a dry run with counts only.
 
@@ -98,10 +98,10 @@ The `pack.mcmeta` description is what users actually see in the resource-pack li
 
 | pack | description |
 |---|---|
-| Normals | `§bGTNH PBR§r §7Normals§r §8v1.0.0§r` |
-| Metals | `§bGTNH PBR§r §7Metals§r §8v1.0.0§r` |
-| Emissive | `§bGTNH PBR§r §7Emissive§r §8v2.1.0§r` |
-| Full | `§bGTNH PBR§r §7Full§r §8v1.0.0§r` |
+| Normals | `§bModernity LabPBR§r §7Normals§r §8v1.0.0§r` |
+| Metals | `§bModernity LabPBR§r §7Metals§r §8v1.0.0§r` |
+| Emissive | `§bModernity LabPBR§r §7Emissive§r §8v2.1.0§r` |
+| Full | `§bModernity LabPBR§r §7Full§r §8v1.0.0§r` |
 
 `§b` brand, `§7` module, `§8` version — one colour per role, so the list scans
 as columns. The module name comes before the version: a truncated version is

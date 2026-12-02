@@ -17,7 +17,7 @@ Not a missing texture, and not this pack. `sciencenotleisure` ships those pixels
 - `meta_block_glow/23.png` — 71 % magenta with a grey frame
 - `meta_block_glow/24.png` — 100 % magenta
 
-Verified pixel-by-pixel against the jar: 1UU, Modernity and the 32× pack all contain the same magenta. To confirm in ten seconds, disable every GTNH PBR pack and press `F3+T` — the magenta stays.
+Verified pixel-by-pixel against the jar: 1UU, Modernity and the 32× pack all contain the same magenta. To confirm in ten seconds, disable every Modernity LabPBR pack and press `F3+T` — the magenta stays.
 
 ## `IndexOutOfBoundsException` on `_s` in the log
 

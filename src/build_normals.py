@@ -200,7 +200,7 @@ def main(go):
         zo.writestr("pack.mcmeta", '''{
   "pack": {
     "pack_format": 1,
-    "description": "\\u00a7bGTNH PBR\\u00a7r \\u00a77Normals\\u00a7r"
+    "description": "\\u00a7bModernity LabPBR\\u00a7r \\u00a77Normals\\u00a7r"
   }
 }''')
         for b in bases:

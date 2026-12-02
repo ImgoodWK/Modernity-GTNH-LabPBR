@@ -236,7 +236,7 @@ def main(go=False):
     with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as zo:
         zo.writestr('pack.mcmeta', json.dumps({
             'pack': {'pack_format': 1,
-                     'description': '\u00a7bGTNH PBR\u00a7r \u00a77Restore\u00a7r'}
+                     'description': '\u00a7bModernity LabPBR\u00a7r \u00a77Restore\u00a7r'}
         }, ensure_ascii=False, indent=2))
         for p in plan:
             rel = p['rel']

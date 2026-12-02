@@ -1,34 +1,40 @@
-# GTNH PBR
+# Modernity LabPBR
 
-为 GTNH 2.8.x / 2.9.0（Minecraft 1.7.10）**程序化生成**法线、高光与自发光贴图。
+为 [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH) 在 GTNH 2.8.x / 2.9.0（Minecraft 1.7.10）上**程序化生成**法线、高光与自发光贴图。
 
-整合包里近 24000 张方块贴图从来没有 PBR 贴图。本项目直接从整合包自带的底图生成它们，于是在 Complementary 光影下，机器外壳有了真实的倒角、金属反射和会亮的指示灯。
+Modernity 重画了底图，但不带 `_n` / `_s`，所以开光影时机壳依旧是平的。本项目从 Modernity 自己的贴图生成这些映射，分辨率跟着 Modernity 走，机器外壳于是有了真实的倒角、金属反射和会亮的指示灯。
 
-> **包内不含任何底图。** 只有 `_n`（法线）和 `_s`（高光 / 自发光）。你现有的材质包不受影响，分辨率也保持不变。
+> **包内不含任何底图。** 只有 `_n`（法线）和 `_s`（高光 / 自发光）。Modernity 不受影响，分辨率也保持不变。
+>
+> **非官方附属包。** 与 ModernityGTNH 团队无关联，也未获其背书。构建时只读取你自己安装的 Modernity 贴图，不转发任何一张。
 
 ---
 
 ## 资源包
 
+文件名统一是 `Modernity-GTNH-LabPBR-<模块>-<版本>.zip`。
+
 | | 包 | 内容 | 体积 |
 |---|---|---|---|
-| <img src="assets/icon-full.png" width="40"> | **GTNH-PBR-Full** | 下面三个按优先级叠加。只装这一个就行 | 73 MB |
-| <img src="assets/icon-normals.png" width="40"> | **GTNH-PBR-Normals** | 23,789 张 `_n` + 23,684 张 `_s`，与底图分辨率 1:1 配对 | 74 MB |
-| <img src="assets/icon-metals.png" width="40"> | **GTNH-PBR-Metals** | 5,144 张 `_s`，把 GT 金属外壳的 `f0` 强制为 1.0（`G = 255`），反射色才取贴图自身颜色 | 2.5 MB |
-| <img src="assets/icon-emissive.png" width="40"> | **GTNH-PBR-Emissive** | 939 张 `_s`，负责指示灯、屏幕、能源仓等级色块、灯带 | 0.4 MB |
+| <img src="assets/icon-full.png" width="40"> | **Full** | 下面三个按优先级叠加。只装这一个就行 | 73 MB |
+| <img src="assets/icon-normals.png" width="40"> | **Normals** | 23,789 张 `_n` + 23,684 张 `_s`，与底图分辨率 1:1 配对 | 74 MB |
+| <img src="assets/icon-metals.png" width="40"> | **Metals** | 5,144 张 `_s`，把 GT 金属外壳的 `f0` 强制为 1.0（`G = 255`），反射色才取贴图自身颜色 | 2.5 MB |
+| <img src="assets/icon-emissive.png" width="40"> | **Emissive** | 939 张 `_s`，负责指示灯、屏幕、能源仓等级色块、灯带 | 0.4 MB |
 
 **建议装 Full。** 想单独开关某一层再装三个模块；分开装时顺序必须是 `Normals → Metals → Emissive`，顺序错了会被覆盖（见 [docs/load-order.md](docs/load-order.md)）。
 
 ## 前置条件
 
 - GTNH 2.8.x 或 2.9.0，Minecraft 1.7.10（`pack_format: 1`）
+- [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH) 32× —— 所有映射都是照着它调的
 - [Angelica](https://github.com/GTNewHorizons/Angelica) —— 提供 `AtlasPBRLoader`
 - Complementary 光影 r5.5+，且 **`RP_SUPPORT=3`**
-- 任意你喜欢的底图包；**不需要** Modernity / Neon
+
+其他 GTNH 底图包也能用：映射分辨率跟着你的包栈走。只是全部验证都是在 Modernity 上做的。
 
 ## 安装
 
-1. 从 [最新发布](https://github.com/ImgoodWK/gtnh-pbr/releases/latest) 下载 `GTNH-PBR-Full-1.0.0.zip`，放进 `.minecraft/resourcepacks/`
+1. 从 [最新发布](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/latest) 下载 `Modernity-GTNH-LabPBR-Full-1.0.0.zip`，放进 `.minecraft/resourcepacks/`
 2. 选项 → 资源包 → 启用，并确保它排在材质包**之下**——本包不含底图，只补材质包没有定义的 `_n` / `_s`
 3. `F3+T` 重载
 
@@ -42,7 +48,7 @@
   assets/compare-ae2.png       AE2 控制器状态灯
   assets/compare-room.png      整间机器房
 
-左半 = 关包，右半 = 启用 GTNH-PBR-Full。
+左半 = 关包，右半 = 启用 Modernity-GTNH-LabPBR-Full。
 两次必须同一机位、同一时间、同一 FOV，HUD 用 F1 隐藏。
 文件到位后把这段注释换成对应图片，表格保留作文字兜底。
 -->
@@ -82,7 +88,7 @@ cd .minecraft/versions/<你的实例>/
 python src/build_normals.py  --go     # -> build/Normals.zip
 python src/build_metals.py   --go     # -> build/Metals.zip
 python src/build_emissive.py --go     # -> build/Emissive.zip
-python src/publish_packs.py  --go     # -> resourcepacks/GTNH-PBR-*.zip
+python src/publish_packs.py  --go     # -> resourcepacks/Modernity-GTNH-LabPBR-*.zip
 ```
 
 只需要 Python 3.9+，不依赖第三方库。`build_normals.py` 是配对环节：它需要

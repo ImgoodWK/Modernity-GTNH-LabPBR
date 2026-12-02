@@ -20,10 +20,10 @@ First public release. Four packs, no albedo included.
 
 ### Added
 
-- **GTNH-PBR-Normals** — 23,789 `_n` + 23,684 `_s` generated at the albedo's own resolution, so Angelica's `AtlasPBRLoader` passes them 1:1 with no resampling. Where the albedo exists only inside a mod jar, the build scans the jar's central directory for the real PNG header instead of assuming 16×.
-- **GTNH-PBR-Metals** — 5,144 `_s` with `f0` forced to `1.0` (`G = 255`) on GT metal casings. Complementary only uses the texture's own colour for metal reflections when `f0 == 1.0`; below that it remaps to one of eight hard-coded tints.
-- **GTNH-PBR-Emissive** — 939 `_s` covering GT hatches, buses, single-block machines, multiblock controllers, AE2 light layers, GTNL screens and TecTech holograms.
-- **GTNH-PBR-Full** — the three modules stacked in priority order. Byte-identical to installing them separately.
+- **Modernity-GTNH-LabPBR-Normals** — 23,789 `_n` + 23,684 `_s` generated at the albedo's own resolution, so Angelica's `AtlasPBRLoader` passes them 1:1 with no resampling. Where the albedo exists only inside a mod jar, the build scans the jar's central directory for the real PNG header instead of assuming 16×.
+- **Modernity-GTNH-LabPBR-Metals** — 5,144 `_s` with `f0` forced to `1.0` (`G = 255`) on GT metal casings. Complementary only uses the texture's own colour for metal reflections when `f0 == 1.0`; below that it remaps to one of eight hard-coded tints.
+- **Modernity-GTNH-LabPBR-Emissive** — 939 `_s` covering GT hatches, buses, single-block machines, multiblock controllers, AE2 light layers, GTNL screens and TecTech holograms.
+- **Modernity-GTNH-LabPBR-Full** — the three modules stacked in priority order. Byte-identical to installing them separately.
 
 ### Emissive notes
 

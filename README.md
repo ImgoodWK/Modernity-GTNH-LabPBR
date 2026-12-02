@@ -1,34 +1,40 @@
-# GTNH PBR
+# Modernity LabPBR
 
-Procedurally generated **normal, specular and emissive maps** for GTNH 2.8.x / 2.9.0 (Minecraft 1.7.10).
+Procedurally generated **normal, specular and emissive maps** for [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH) on GTNH 2.8.x / 2.9.0 (Minecraft 1.7.10).
 
-Nearly 24,000 block sprites in GTNH have never had a PBR map. This project generates them from the albedo that ships with the modpack, so every machine casing, cable, pipe and hatch picks up real bevels, metal reflections and glowing indicator lights under Complementary shaders.
+Modernity redraws the albedo but ships no `_n` / `_s`, so every casing still reads flat under shaders. This project generates those maps from Modernity's own textures, at the resolution Modernity resolves to, so machine casings pick up real bevels, metal reflections and glowing indicator lights.
 
-> **The packs contain no albedo.** Only `_n` (normal) and `_s` (specular / emissive) files. Your existing texture packs stay untouched and keep their own resolution.
+> **The packs contain no albedo.** Only `_n` (normal) and `_s` (specular / emissive) files. Modernity stays untouched and keeps its resolution.
+>
+> **Unofficial addon.** Not affiliated with or endorsed by the ModernityGTNH team. The build reads Modernity's textures from your own installation and redistributes none of them.
 
 ---
 
 ## Packs
 
+Every file is named `Modernity-GTNH-LabPBR-<module>-<version>.zip`.
+
 | | Pack | Contents | Size |
 |---|---|---|---|
-| <img src="assets/icon-full.png" width="40"> | **GTNH-PBR-Full** | Everything below, stacked in priority order. Install just this one. | 73 MB |
-| <img src="assets/icon-normals.png" width="40"> | **GTNH-PBR-Normals** | 23,789 `_n` + 23,684 `_s`, paired 1:1 with the albedo resolution in your pack stack | 74 MB |
-| <img src="assets/icon-metals.png" width="40"> | **GTNH-PBR-Metals** | 5,144 `_s`, forces `f0 = 1.0` (`G = 255`) on GT metal casings so reflections use the texture's own colour | 2.5 MB |
-| <img src="assets/icon-emissive.png" width="40"> | **GTNH-PBR-Emissive** | 939 `_s`, runs indicator lights, screens, energy hatch colour blocks and light strips | 0.4 MB |
+| <img src="assets/icon-full.png" width="40"> | **Full** | Everything below, stacked in priority order. Install just this one. | 73 MB |
+| <img src="assets/icon-normals.png" width="40"> | **Normals** | 23,789 `_n` + 23,684 `_s`, paired 1:1 with the albedo resolution in your pack stack | 74 MB |
+| <img src="assets/icon-metals.png" width="40"> | **Metals** | 5,144 `_s`, forces `f0 = 1.0` (`G = 255`) on GT metal casings so reflections use the texture's own colour | 2.5 MB |
+| <img src="assets/icon-emissive.png" width="40"> | **Emissive** | 939 `_s`, runs indicator lights, screens, energy hatch colour blocks and light strips | 0.4 MB |
 
 Use **Full** unless you want to toggle one layer independently. If you install the three modules separately, keep them in the order `Normals → Metals → Emissive`; load order matters (see [docs/load-order.md](docs/load-order.md)).
 
 ## Requirements
 
 - GTNH 2.8.x or 2.9.0, Minecraft 1.7.10 (`pack_format: 1`)
+- [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH) 32× — what the maps were built and tuned against
 - [Angelica](https://github.com/GTNewHorizons/Angelica) — provides `AtlasPBRLoader`
 - Complementary Shaders (r5.5+) with **`RP_SUPPORT=3`**
-- Any albedo pack you already like; Modernity / Neon are *not* required
+
+Other GTNH albedo packs also work: the maps are generated at whatever resolution your stack resolves to. Modernity is simply the one everything here was validated on.
 
 ## Install
 
-1. Download `GTNH-PBR-Full-1.0.0.zip` from the [latest release](https://github.com/ImgoodWK/gtnh-pbr/releases/latest) into `.minecraft/resourcepacks/`
+1. Download `Modernity-GTNH-LabPBR-Full-1.0.0.zip` from the [latest release](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/latest) into `.minecraft/resourcepacks/`
 2. Options → Resource Packs → enable it. It must sit **below** your texture packs, not above — the packs here carry no albedo, so they only fill in the `_n` / `_s` your texture pack does not define.
 3. `F3+T` to reload
 
@@ -42,7 +48,7 @@ Screenshot slots — four left/right composites, 1500 px wide, 16:9:
   assets/compare-ae2.png       AE2 controller status lights
   assets/compare-room.png      whole machine room
 
-Left half = packs disabled, right half = GTNH-PBR-Full enabled.
+Left half = packs disabled, right half = Modernity-GTNH-LabPBR-Full enabled.
 Same camera position, same time of day, same FOV, HUD hidden with F1.
 Once the files exist, replace this comment with one image per section below
 and keep the table as the fallback text.
@@ -85,7 +91,7 @@ cd .minecraft/versions/<your-instance>/
 python src/build_normals.py  --go     # -> build/Normals.zip
 python src/build_metals.py   --go     # -> build/Metals.zip
 python src/build_emissive.py --go     # -> build/Emissive.zip
-python src/publish_packs.py  --go     # -> resourcepacks/GTNH-PBR-*.zip
+python src/publish_packs.py  --go     # -> resourcepacks/Modernity-GTNH-LabPBR-*.zip
 ```
 
 Requires Python 3.9+, standard library only. `build_normals.py` is the pairing
