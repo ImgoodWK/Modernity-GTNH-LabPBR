@@ -34,6 +34,19 @@
 
 ## 效果
 
+<!--
+截图占位——四张左右拼接图，宽 1500 px，16:9：
+
+  assets/compare-casing.png    机器外壳，掠射角
+  assets/compare-hatch.png     暗房里的能源仓
+  assets/compare-ae2.png       AE2 控制器状态灯
+  assets/compare-room.png      整间机器房
+
+左半 = 关包，右半 = 启用 GTNH-PBR-Full。
+两次必须同一机位、同一时间、同一 FOV，HUD 用 F1 隐藏。
+文件到位后把这段注释换成对应图片，表格保留作文字兜底。
+-->
+
 | | 装之前 | 装之后 |
 |---|---|---|
 | 机器外壳 | 平面，无高光 | 有倒角、有金属反射 |

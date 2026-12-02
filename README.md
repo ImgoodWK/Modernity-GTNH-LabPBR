@@ -34,6 +34,20 @@ Use **Full** unless you want to toggle one layer independently. If you install t
 
 ## What it looks like
 
+<!--
+Screenshot slots — four left/right composites, 1500 px wide, 16:9:
+
+  assets/compare-casing.png    machine casing at a grazing angle
+  assets/compare-hatch.png     energy hatch in a dark room
+  assets/compare-ae2.png       AE2 controller status lights
+  assets/compare-room.png      whole machine room
+
+Left half = packs disabled, right half = GTNH-PBR-Full enabled.
+Same camera position, same time of day, same FOV, HUD hidden with F1.
+Once the files exist, replace this comment with one image per section below
+and keep the table as the fallback text.
+-->
+
 | | Without the packs | With |
 |---|---|---|
 | Machine casing | flat, no specular | bevels + metal reflection |
