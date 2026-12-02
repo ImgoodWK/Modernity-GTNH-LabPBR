@@ -1,6 +1,6 @@
 # Load order
 
-Minecraft applies resource packs **top-down, last one wins**. In `options.txt` the `resourcePacks` array is ordered **lowest priority first**, so the last entry overrides everything above it.
+The pack list is ordered **highest priority first**: the entry at the top of the list wins, and anything it does not define falls through to the entries below it. `options.txt` stores the same array in the same order, first entry first.
 
 ## Recommended: one pack
 

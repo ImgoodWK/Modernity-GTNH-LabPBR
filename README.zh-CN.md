@@ -12,7 +12,7 @@
 
 | | 包 | 内容 | 体积 |
 |---|---|---|---|
-| <img src="assets/icon-full.png" width="40"> | **GTNH-PBR-Full** | 下面三个按优先级叠加。只装这一个就行 | 72 MB |
+| <img src="assets/icon-full.png" width="40"> | **GTNH-PBR-Full** | 下面三个按优先级叠加。只装这一个就行 | 73 MB |
 | <img src="assets/icon-normals.png" width="40"> | **GTNH-PBR-Normals** | 23,789 张 `_n` + 23,684 张 `_s`，与底图分辨率 1:1 配对 | 74 MB |
 | <img src="assets/icon-metals.png" width="40"> | **GTNH-PBR-Metals** | 5,144 张 `_s`，把 GT 金属外壳的 `f0` 强制为 1.0（`G = 255`），反射色才取贴图自身颜色 | 2.5 MB |
 | <img src="assets/icon-emissive.png" width="40"> | **GTNH-PBR-Emissive** | 939 张 `_s`，负责指示灯、屏幕、能源仓等级色块、灯带 | 0.4 MB |
@@ -28,8 +28,8 @@
 
 ## 安装
 
-1. 把 `GTNH-PBR-Full-1.0.0.zip` 放进 `.minecraft/resourcepacks/`
-2. 选项 → 资源包 → 启用，并确保它排在材质包**之上**
+1. 从 [最新发布](https://github.com/ImgoodWK/gtnh-pbr/releases/latest) 下载 `GTNH-PBR-Full-1.0.0.zip`，放进 `.minecraft/resourcepacks/`
+2. 选项 → 资源包 → 启用，并确保它排在材质包**之下**——本包不含底图，只补材质包没有定义的 `_n` / `_s`
 3. `F3+T` 重载
 
 ## 效果

@@ -12,7 +12,7 @@ Nearly 24,000 block sprites in GTNH have never had a PBR map. This project gener
 
 | | Pack | Contents | Size |
 |---|---|---|---|
-| <img src="assets/icon-full.png" width="40"> | **GTNH-PBR-Full** | Everything below, stacked in priority order. Install just this one. | 72 MB |
+| <img src="assets/icon-full.png" width="40"> | **GTNH-PBR-Full** | Everything below, stacked in priority order. Install just this one. | 73 MB |
 | <img src="assets/icon-normals.png" width="40"> | **GTNH-PBR-Normals** | 23,789 `_n` + 23,684 `_s`, paired 1:1 with the albedo resolution in your pack stack | 74 MB |
 | <img src="assets/icon-metals.png" width="40"> | **GTNH-PBR-Metals** | 5,144 `_s`, forces `f0 = 1.0` (`G = 255`) on GT metal casings so reflections use the texture's own colour | 2.5 MB |
 | <img src="assets/icon-emissive.png" width="40"> | **GTNH-PBR-Emissive** | 939 `_s`, runs indicator lights, screens, energy hatch colour blocks and light strips | 0.4 MB |
@@ -28,8 +28,8 @@ Use **Full** unless you want to toggle one layer independently. If you install t
 
 ## Install
 
-1. Drop `GTNH-PBR-Full-1.0.0.zip` into `.minecraft/resourcepacks/`
-2. Options → Resource Packs → enable it, and make sure it sits **above** your texture packs
+1. Download `GTNH-PBR-Full-1.0.0.zip` from the [latest release](https://github.com/ImgoodWK/gtnh-pbr/releases/latest) into `.minecraft/resourcepacks/`
+2. Options → Resource Packs → enable it. It must sit **below** your texture packs, not above — the packs here carry no albedo, so they only fill in the `_n` / `_s` your texture pack does not define.
 3. `F3+T` to reload
 
 ## What it looks like
