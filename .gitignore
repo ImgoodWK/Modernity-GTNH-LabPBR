@@ -1,0 +1,10 @@
+# build intermediates and local-only output
+build/
+dist/
+
+# released packs are attached to GitHub Releases, never committed
+*.zip
+
+# python
+__pycache__/
+*.pyc
