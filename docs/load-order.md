@@ -5,8 +5,11 @@ The pack list is ordered **highest priority first**: the entry at the top of the
 ## Recommended: one pack
 
 ```
-1UU-Tex / Modernity / AE2-Dark / …   ← your albedo packs
-Modernity-GTNH-LabPBR-Full-1.0.0.zip              ← this project
+# top of the list — your albedo
+1UU-Tex / Modernity / AE2-Dark / …
+
+# bottom — this project
+Modernity-GTNH-LabPBR-Full-1.0.0.zip
 ```
 
 Nothing else to think about. `Full` is byte-identical to stacking the three modules, verified by sampling 300 files against each source pack.
@@ -14,10 +17,13 @@ Nothing else to think about. `Full` is byte-identical to stacking the three modu
 ## Modular: three packs
 
 ```
+# top of the list — your albedo
 1UU-Tex / Modernity / AE2-Dark / …
-Modernity-GTNH-LabPBR-Normals-1.0.0.zip     ← 23,789 _n + 23,684 _s
-Modernity-GTNH-LabPBR-Metals-1.0.0.zip      ← 5,144 _s, overrides Normals
-Modernity-GTNH-LabPBR-Emissive-2.1.0.zip    ← 939 _s, overrides both
+
+# then, in this exact order
+Modernity-GTNH-LabPBR-Normals-1.0.0.zip    # 23,789 _n + 23,684 _s
+Modernity-GTNH-LabPBR-Metals-1.0.0.zip     # 5,144 _s, overrides Normals
+Modernity-GTNH-LabPBR-Emissive-2.1.0.zip   # 939 _s, overrides both
 ```
 
 Why this order:
@@ -38,7 +44,7 @@ If you built `build/restore.zip` yourself (see [building.md](building.md)), it g
 
 ```
 Modernity-32x-S2X-v2.zip
-restore.zip                    ← glow layers the 32× pack erased or froze
+restore.zip                              # glow layers the 32x pack erased or froze
 Modernity-GTNH-LabPBR-Full-1.0.0.zip
 ```
 
