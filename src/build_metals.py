@@ -9,7 +9,7 @@ Why ``G = 255``
 
 Source
     ``_s`` files are taken from ``build/Normals.zip``, which is already paired
-    1:1 with each albedo, and only R/G/B are rewritten. Generating these at a
+    1:1 with each albedo, and only R/G are rewritten. Generating these at a
     fixed 64 px instead would make the map 2-4x larger than a 16 or 32 px
     albedo, and the loader would have to downsample it again.
 
@@ -22,12 +22,12 @@ import os
 import re
 import sys
 import zipfile
-import collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get('GTNH_ROOT') or os.getcwd()  # run from the instance root
 sys.path.insert(0, HERE)
 import pnglib
+from finishes import dielectric, surfaces
 
 RP = os.path.join(ROOT, 'resourcepacks')
 BUILD = os.path.join(ROOT, 'build')
@@ -62,8 +62,6 @@ METAL_NAME = re.compile(
     r"MANGANESE|MOLYBDENUM|NIOBIUM|PALLADIUM|RHODIUM|RUTHENIUM|TANTALUM|"
     r"VANADIUM|YTTRIUM|ZIRCONIUM|HAFNIUM|BLOCK_[A-Z0-9]", re.I)
 
-F0_METAL = 255
-R_LO, R_HI = 118, 172
 COV_MIN, SAT_MAX, LUM_MIN = 0.10, 0.90, 20
 
 
@@ -96,7 +94,7 @@ def load_albedo(rel, vis, zips):
     p, kind = hit
     if kind == 'zip':
         z = zips[p]
-        return z.read(rel) if rel in z.namelist() else None
+        return z.read(rel)
     fp = os.path.join(p, rel.replace('/', os.sep))
     if os.path.isfile(fp):
         with open(fp, 'rb') as f:
@@ -125,7 +123,7 @@ def stats(px):
 
 def is_metal(rel, px):
     base = rel.rsplit('/', 1)[-1]
-    if NONMETAL.search(base):
+    if NONMETAL.search(base) or dielectric(rel):
         return False
     is_gt = '/gregtech/textures/blocks/' in rel or '/blocks/iconsets/' in rel
     if is_gt:
@@ -139,23 +137,6 @@ def is_metal(rel, px):
         cov, lum, sat = st
         return cov > COV_MIN and sat < SAT_MAX and lum > LUM_MIN
     return bool(METAL_NAME.search(base))
-
-
-def median_r(px):
-    h = [0] * 256
-    n = 0
-    for i in range(0, len(px), 4):
-        if px[i + 3] >= 48:
-            h[px[i]] += 1
-            n += 1
-    if not n:
-        return 128
-    acc = 0
-    for v in range(256):
-        acc += h[v]
-        if acc * 2 >= n:
-            return v
-    return 128
 
 
 def main(go=False):
@@ -190,27 +171,7 @@ def main(go=False):
             n_nosize += 1
             continue
 
-        L = 128.0
-        if apx is not None:
-            acc = wsum = 0.0
-            for i in range(w * h):
-                o = i * 4
-                a = apx[o + 3] / 255.0
-                acc += (0.2126 * apx[o] + 0.7152 * apx[o + 1] + 0.0722 * apx[o + 2]) * a
-                wsum += a
-            if wsum > 1:
-                L = acc / wsum
-
-        # Brighter albedo reads as a more polished surface.
-        p = min(1.0, max(0.0, (L - 30.0) / 150.0))
-        target = int(round(R_LO + (R_HI - R_LO) * p))
-        med = median_r(sp)
-        buf = bytearray(sp)
-        for i in range(w * h):
-            o = i * 4
-            buf[o] = min(255, max(0, sp[o] - med + target))
-            buf[o + 1] = F0_METAL
-            buf[o + 2] = 0
+        buf = surfaces(rel, w, sp, apx)
         out[name] = pnglib.encode(w, h, buf)
         n_metal += 1
 

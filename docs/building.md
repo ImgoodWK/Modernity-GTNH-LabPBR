@@ -1,23 +1,109 @@
 # Building from source
 
-Everything here is Python standard library only — no `numpy`, no `Pillow`. The image codec (`src/pnglib.py`) handles 8-bit RGB/RGBA, greyscale, 1/2/4-bit palettes, tRNS and all four PNG filters.
+## Local v2.1 packages
 
-## Requirements
+Run these commands from the **repository root**. Use Python 3.10+ with NumPy
+and Pillow 9.1+. Set `GTNH_ROOT` to the GTNH instance containing `options.txt`,
+the client JAR named after the instance folder, `mods/` and `resourcepacks/`.
+The build reads the base packs listed in `ALBEDO_PACKS` in
+`src/build_emissive.py`, with later entries taking precedence. Missing
+textures fall back to the client and archives in `mods/` and `mods/1.7.10/`.
 
-- Python 3.9+
-- A GTNH instance directory containing `mods/` and `resourcepacks/`
-- Roughly 2 GB of free RAM and 400 MB of disk while building
+Place the original published inputs in `resourcepacks/` with their
+`Modernity-GTNH-LabPBR-` prefix. The build needs `Normals-1.0.0.zip`,
+`Metals-1.0.0.zip` and `Emissive-2.1.0.zip`. Verification and previews also
+need `Full-1.0.0.zip` for comparison.
 
-Run every command **from the instance root** (the folder that contains `mods/`), not from `src/`.
-
+```powershell
+$env:GTNH_ROOT = "C:\path\to\GTNH-instance"
+python src/build_v2.py
+python src/qa_v2.py
+python src/audit_coverage.py
+python -m unittest discover -s src -p "test_*.py"
+python src/render_v2.py --overview
 ```
-<instance>/
-├─ mods/
-├─ resourcepacks/     ← albedo packs you already use
-└─ src/
+
+Use `Full-2.1.0` alone or stack `Normals-2.1.0`, `Metals-2.1.0` and
+`Emissive-3.1.0` in order of increasing priority. Archives go under `dist/`.
+Five offline comparison plates go under `dist/preview/`. The optional
+`--overview` combines them with the latest audit results. They use fixed
+lighting, camera and exposure. Pass `--font` a font supporting Chinese text
+if Microsoft YaHei is unavailable. These commands leave the instance unchanged.
+
+New maps are generated from the visible pixels of the local block textures.
+Existing mod companions stay in their original archives. The generator keeps
+Chisel building details, omits plant stages, fluids, particles, sign and letter
+slices outside Chisel, and skips long animation sequences. Reviewed animated
+machine faces can receive one static surface if all complete frames have
+identical alpha. The original animated colour images stay in the source packs.
+The generator processes Chisel CTM tiles and Railcraft gauges independently
+to avoid sampling across sprite boundaries.
+Legacy MCPatcher coil images remain byte-identical to the older Full archive.
+Keep CoilHD above LabPBR when using its 64 px coil textures and animations.
+
+QA checks archive CRCs, entry uniqueness, reported counts, exact module
+precedence, legacy map retention, PNG validity and paired dimensions. It
+checks new paths for native conflicts, verifies dimensions against the base or
+reviewed frame and rejects new specular images with empty surface channels.
+It also checks each module's author, version, description and distinct icon.
+
+### Vanilla materials
+
+`src/vanilla.py` restricts the final pass to paired sprites listed in the
+Minecraft client JAR. Colour and opacity masks separate ore from rock,
+track from sleepers, glass rims from panes and light sources from their
+housing. The pass preserves ambient occlusion, height and the blue channel
+of the active specular map. Metal and light overrides go in their own modules.
+Plant stages, destruction overlays and fully transparent sprites stay untouched.
+
+For a direct comparison, keep the previous local Full 2.0.0 archive built
+from the same inputs. The following commands write a per-sprite report and
+four additional plates combined in `dist/preview/vanilla.png`.
+
+```powershell
+$previous = "dist/Modernity-GTNH-LabPBR-Full-2.0.0.zip"
+python src/audit_vanilla.py --baseline $previous
+python src/render_v2.py --overview --vanilla-baseline $previous
 ```
 
-## Full build
+The audit checks decoded surface and emission values after all overrides,
+the preserved channels and CRCs for every companion outside the client list.
+The previews simulate lighting offline. Glass shows the front surface only.
+
+### Cover and pack icons
+
+The pack list shows the module name, version and author `Imgood`.
+Each archive uses a 256 × 256 `pack.png` from `assets/icon-*.png`.
+The 2400 × 1350 cover lives in `assets/cover.png`. Building the packs uses
+the supplied artwork. To redraw it, run `python src/cover.py` before building.
+The script reads Arial Bold and Consolas Regular and Bold from Windows Fonts.
+Use `--fonts` to select another directory containing those typefaces.
+
+### Coverage audit
+
+`audit_coverage.py` reads the active list from `options.txt` and compares it
+with a hypothetical replacement of the enabled LabPBR packs by the new Full.
+Both sides include resources supplied by the client, mods and other available
+active packs. Missing configured archives are listed in the summary.
+Counts refer to exact, case-sensitive base PNG paths under `textures/blocks/`.
+Multiple paths can belong to one block and some assets may never render.
+
+| File under `dist/` | Contents |
+|---|---|
+| `coverage_summary.json` | Overall coverage, Full alone, previous stack, gains, losses and unavailable packs |
+| `coverage_by_mod.csv` | Counts per resource namespace, including partial pairs |
+| `coverage_changes.csv` | Before and after counts for priority groups |
+| `coverage_missing.csv` | All remaining gaps with source, dimensions and alpha classification |
+| `coverage_focus.csv` | Unresolved priority paths, header only when all are paired |
+| `coverage_vanilla_1.7.10.csv` | Client block PNGs, layer coverage across three builds and pixel changes from Full 2.0.0 |
+| `coverage_vanilla_summary.json` | Client-only totals for missing pairs, empty channels, changes and opaque square textures |
+
+## Historical v1 build
+
+The following scripts use Python 3.9+ and the standard library. Run from the
+instance root containing `mods/`, `resourcepacks/`, `build/` and `src/`.
+Allow roughly 2 GB of RAM and 400 MB of working disk space. The publishing
+step writes v1 archives directly to the instance.
 
 ```bash
 python src/build_normals.py --go     # → build/Normals.zip      23,789 _n + 23,684 _s
@@ -42,7 +128,7 @@ Build time on a 2020-era machine: normals ~12 min, metals ~1 min, emissive ~6 mi
 | script | reads | notes |
 |---|---|---|
 | `build_normals.py` | `build/normals-{16,32,64}x.zip`, `resourcepacks/`, `mods/*.jar` | picks a variant per path; scans jar central directories for real PNG dimensions |
-| `build_metals.py` | `build/Normals.zip` + albedo | only rewrites `R/G/B`, keeps the paired size |
+| `build_metals.py` | `build/Normals.zip` + albedo | only rewrites `R/G`, keeps the paired size |
 | `build_emissive.py` | `build/Normals.zip`, `build/Metals.zip` + albedo | needs the previous two to inherit existing R/G channels |
 | `publish_packs.py` | `build/*.zip` | adds metadata and icons, emits `Full` |
 
@@ -64,8 +150,8 @@ Most numbers you would want to change live near the top of each script:
 | `OVERLAY_FAMILIES` | `build_emissive.py` | `(regex, gain, tag)` per hatch family |
 | `GRAY_FLOOR` | `build_emissive.py` | how bright a grey plate must be to count as a lamp |
 | `CONTENT_LIMIT_BY_NS` | `build_emissive.py` | per-namespace threshold for mod-added glow sprites |
-| `R_LO`, `R_HI` | `build_metals.py` | smoothness range, brushed → polished |
-| `NONMETAL`, `METAL_NAME` | `build_metals.py` | metal classification by name |
+| `POLISH`, `SOFT`, `MINERAL` | `finishes.py` | smoothness and dielectric profiles |
+| `relight` profiles | `lighting.py` | indicator, panel and accent-light tuning |
 
 ## Verification tools
 
@@ -92,7 +178,7 @@ python src/build_repair.py --go
 
 Copy `build/restore.zip` into `resourcepacks/` and keep it directly above the 32× pack it repairs. Keep it out of any release.
 
-## Pack naming
+## Historical v1 pack naming
 
 The `pack.mcmeta` description is what users actually see in the resource-pack list, so it follows one rule: brand, module, version, one colour each.
 
@@ -110,7 +196,7 @@ still readable, a truncated module name is not.
 Each release zip also carries `pbr-build.json`, machine-readable build metadata
 (counts, target, requirements) that Minecraft ignores and humans can diff.
 
-## Regenerating `Full` only
+## Regenerating the historical `Full` only
 
 If you changed one module and only need the combined pack:
 

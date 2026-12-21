@@ -1,5 +1,11 @@
 # Modernity LabPBR
 
+![Modernity LabPBR 2.1.0 封面，作者 Imgood](assets/cover.png)
+
+**Full 2.1.0 · 作者 Imgood**
+
+本轮重点调整原版石材、木材、矿石、玻璃、铁轨和灯光。新版打包方法和离线对比图生成方式见[本地构建指南](docs/building.md#local-v21-packages)。
+
 为 [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH) 在 GTNH 2.8.x / 2.9.0（Minecraft 1.7.10）上**程序化生成**法线、高光与自发光贴图。
 
 Modernity 重画了底图，但不带 `_n` / `_s`，所以开光影时机壳依旧是平的。本项目从 Modernity 自己的贴图生成这些映射，分辨率跟着 Modernity 走，机器外壳于是有了真实的倒角、金属反射和会亮的指示灯。
@@ -10,16 +16,16 @@ Modernity 重画了底图，但不带 `_n` / `_s`，所以开光影时机壳依�
 
 ---
 
-## 资源包
+## 资源包 · 2.1.0
 
 文件名统一是 `Modernity-GTNH-LabPBR-<模块>-<版本>.zip`。
 
 | | 包 | 内容 | 体积 |
 |---|---|---|---|
-| <img src="assets/icon-full.png" width="40"> | **Full** | 下面三个按优先级叠加。只装这一个就行 | 73 MB |
-| <img src="assets/icon-normals.png" width="40"> | **Normals** | 23,789 张 `_n` + 23,684 张 `_s`，与底图分辨率 1:1 配对 | 74 MB |
-| <img src="assets/icon-metals.png" width="40"> | **Metals** | 5,144 张 `_s`，把 GT 金属外壳的 `f0` 强制为 1.0（`G = 255`），反射色才取贴图自身颜色 | 2.5 MB |
-| <img src="assets/icon-emissive.png" width="40"> | **Emissive** | 939 张 `_s`，负责指示灯、屏幕、能源仓等级色块、灯带 | 0.4 MB |
+| <img src="assets/icon-full.png" width="40"> | **Full 2.1.0** | 汇集下面三层，按顺序叠加。只装这一包即可 | 52.6 MB |
+| <img src="assets/icon-normals.png" width="40"> | **Normals 2.1.0** | 28,032 张 `_n` + 26,857 张 `_s`，与底图分辨率配对 | 50.8 MB |
+| <img src="assets/icon-metals.png" width="40"> | **Metals 2.1.0** | 5,167 张 `_s`，改进彩色金属反射和表面参数 | 3.7 MB |
+| <img src="assets/icon-emissive.png" width="40"> | **Emissive 3.1.0** | 969 张 `_s`，处理指示灯、屏幕、舱门和灯带 | 0.5 MB |
 
 **建议装 Full。** 想单独开关某一层再装三个模块；分开装时顺序必须是 `Normals → Metals → Emissive`，顺序错了会被覆盖（见 [docs/load-order.md](docs/load-order.md)）。
 
@@ -34,7 +40,7 @@ Modernity 重画了底图，但不带 `_n` / `_s`，所以开光影时机壳依�
 
 ## 安装
 
-1. 从 [最新发布](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/latest) 下载 `Modernity-GTNH-LabPBR-Full-1.0.0.zip`，放进 `.minecraft/resourcepacks/`
+1. 从 [2.1.0 发布页](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.1.0) 下载 `Modernity-GTNH-LabPBR-Full-2.1.0.zip`，放进 `.minecraft/resourcepacks/`
 2. 选项 → 资源包 → 启用，并确保它排在材质包**之下**——本包不含底图，只补材质包没有定义的 `_n` / `_s`
 3. `F3+T` 重载
 
@@ -79,7 +85,7 @@ Modernity 重画了底图，但不带 `_n` / `_s`，所以开光影时机壳依�
 
 更多：[docs/troubleshooting.md](docs/troubleshooting.md)。
 
-## 从源码构建
+## 从源码构建初版模块
 
 脚本可以从你自己的整合包构建出全部资源包，仓库不附带任何第三方素材，也不会放大任何底图。
 

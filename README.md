@@ -1,5 +1,12 @@
 # Modernity LabPBR
 
+![Modernity LabPBR 2.1.0 by Imgood](assets/cover.png)
+
+**Full 2.1.0 · Imgood**
+
+This build refines vanilla stone, wood, ores, glass, rails and lights. See the
+[local build guide](docs/building.md#local-v21-packages) for the new archives and offline comparisons.
+
 Procedurally generated **normal, specular and emissive maps** for [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH) on GTNH 2.8.x / 2.9.0 (Minecraft 1.7.10).
 
 Modernity redraws the albedo but ships no `_n` / `_s`, so every casing still reads flat under shaders. This project generates those maps from Modernity's own textures, at the resolution Modernity resolves to, so machine casings pick up real bevels, metal reflections and glowing indicator lights.
@@ -10,16 +17,16 @@ Modernity redraws the albedo but ships no `_n` / `_s`, so every casing still rea
 
 ---
 
-## Packs
+## Resource packs · 2.1.0
 
 Every file is named `Modernity-GTNH-LabPBR-<module>-<version>.zip`.
 
 | | Pack | Contents | Size |
 |---|---|---|---|
-| <img src="assets/icon-full.png" width="40"> | **Full** | Everything below, stacked in priority order. Install just this one. | 73 MB |
-| <img src="assets/icon-normals.png" width="40"> | **Normals** | 23,789 `_n` + 23,684 `_s`, paired 1:1 with the albedo resolution in your pack stack | 74 MB |
-| <img src="assets/icon-metals.png" width="40"> | **Metals** | 5,144 `_s`, forces `f0 = 1.0` (`G = 255`) on GT metal casings so reflections use the texture's own colour | 2.5 MB |
-| <img src="assets/icon-emissive.png" width="40"> | **Emissive** | 939 `_s`, runs indicator lights, screens, energy hatch colour blocks and light strips | 0.4 MB |
+| <img src="assets/icon-full.png" width="40"> | **Full 2.1.0** | Everything below, stacked in priority order. Install just this one. | 52.6 MB |
+| <img src="assets/icon-normals.png" width="40"> | **Normals 2.1.0** | 28,032 `_n` + 26,857 `_s`, paired to the albedo resolution in your pack stack | 50.8 MB |
+| <img src="assets/icon-metals.png" width="40"> | **Metals 2.1.0** | 5,167 `_s` for coloured metal reflections and prepared surfaces | 3.7 MB |
+| <img src="assets/icon-emissive.png" width="40"> | **Emissive 3.1.0** | 969 `_s` for indicator lights, screens, hatch accents and light strips | 0.5 MB |
 
 Use **Full** unless you want to toggle one layer independently. If you install the three modules separately, keep them in the order `Normals → Metals → Emissive`; load order matters (see [docs/load-order.md](docs/load-order.md)).
 
@@ -34,7 +41,7 @@ Other GTNH albedo packs also work: the maps are generated at whatever resolution
 
 ## Install
 
-1. Download `Modernity-GTNH-LabPBR-Full-1.0.0.zip` from the [latest release](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/latest) into `.minecraft/resourcepacks/`
+1. Download `Modernity-GTNH-LabPBR-Full-2.1.0.zip` from the [2.1.0 release](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.1.0) into `.minecraft/resourcepacks/`
 2. Options → Resource Packs → enable it. It must sit **below** your texture packs, not above — the packs here carry no albedo, so they only fill in the `_n` / `_s` your texture pack does not define.
 3. `F3+T` to reload
 
@@ -82,7 +89,7 @@ Full details, including the channel semantics and the pairing rule: [docs/how-it
 
 More: [docs/troubleshooting.md](docs/troubleshooting.md).
 
-## Build from source
+## Build the original modules from source
 
 The scripts build every pack from your own instance — no third-party assets are distributed with this repo, and nothing is upscaled.
 

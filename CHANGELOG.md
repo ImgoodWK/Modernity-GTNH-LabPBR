@@ -14,6 +14,38 @@ The modules are versioned independently so an issue report can be matched to the
 exact pack that produced it. `Emissive` ships as `2.1.0` while the others are
 `1.0.0`.
 
+## [2.1.0] — 2026-12-21
+
+Expanded the local build into an offline-verified release with a dedicated
+pass for vanilla block materials. Full 2.1.0, Normals 2.1.0 and Metals 2.1.0
+ship with Emissive 3.1.0. Module versions are recorded separately in each
+archive.
+
+### Changed
+
+- Refined 249 vanilla sprite surfaces across stone, wood, ore, glass, metal,
+  rails, pistons and lights. Filled previously empty smoothness and reflectance
+  channels on 151 sprites. Updated normal detail on 238 sprites.
+- Added emission to lit accents on 12 vanilla sprites. The build verifies that
+  the vanilla refinement preserves AO, height and blue specular-mask channels.
+- All 177 fully opaque square vanilla sprites that have a map pair now have
+  surface parameters. Vanilla map coverage is 303 of 349 sprites. Plant, crop,
+  fluid and fire sprites remain outside this focused pass.
+- Confined vanilla changes to block texture paths present in the Minecraft
+  client. A CRC comparison confirms no changes to mod or other non-vanilla
+  maps relative to Full 2.0.0.
+- Added an original cover, four individual pack icons and the author name
+  **Imgood** to pack descriptions and project readmes.
+- Added a repeatable vanilla coverage audit, offline render comparisons and
+  regression tests.
+
+### Verification
+
+- Ten offline regression tests pass.
+- Archive integrity, paired dimensions, module precedence and vanilla coverage
+  checks pass.
+- The renders are offline lighting simulations. No in-game result is claimed.
+
 ## [1.0.0] — 2026-12-02
 
 First public release. Four packs, no albedo included.
