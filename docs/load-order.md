@@ -1,6 +1,6 @@
 # Load order
 
-The pack list is ordered **highest priority first**: the entry at the top of the list wins, and anything it does not define falls through to the entries below it. `options.txt` stores the same array in the same order, first entry first.
+The in-game list shows **highest priority first**. The topmost pack defining a file wins. Minecraft 1.7.10 stores the selected packs in `options.txt` from lowest to highest priority. The examples below follow the in-game list.
 
 ## Recommended: one pack
 
@@ -9,7 +9,7 @@ The pack list is ordered **highest priority first**: the entry at the top of the
 1UU-Tex / Modernity / AE2-Dark / …
 
 # bottom — this project
-Modernity-GTNH-LabPBR-Full-2.1.0.zip
+Modernity-GTNH-LabPBR-Full-2.2.0.zip
 ```
 
 Nothing else to think about. The build check verifies that Full is an exact
@@ -21,32 +21,32 @@ merge of the three modules in priority order.
 # top of the list — your albedo
 1UU-Tex / Modernity / AE2-Dark / …
 
-# then, in this exact order
-Modernity-GTNH-LabPBR-Normals-2.1.0.zip    # 28,032 _n + 26,857 _s
-Modernity-GTNH-LabPBR-Metals-2.1.0.zip     # 5,167 _s, overrides Normals
-Modernity-GTNH-LabPBR-Emissive-3.1.0.zip   # 969 _s, takes highest priority
+# then, from highest to lowest priority
+Modernity-GTNH-LabPBR-Emissive-3.2.0.zip   # 969 _s, highest priority
+Modernity-GTNH-LabPBR-Metals-2.2.0.zip     # 5,167 _s, above Normals
+Modernity-GTNH-LabPBR-Normals-2.2.0.zip    # 33,101 _n + 29,232 _s
 ```
 
 Why this order:
 
 | step | effect |
 |---|---|
-| Normals | fills in every `_n` / `_s` that has no better source |
-| Metals | provides the tuned metal surfaces in its 5,167 `_s` maps |
 | Emissive | provides the highest-priority `_s` maps, including emissive accents |
+| Metals | provides tuned metal surfaces in its 5,167 `_s` maps |
+| Normals | fills in `_n` and `_s` paths that higher-priority packs do not define |
 
-Emissive has to be last so its light masks and surface values win on overlapping paths.
+Emissive belongs at the top so its light masks and surface values win on overlapping paths.
 
-Full 2.1.0 combines the three modules with their intended priority. The offline build check verifies its exact map set against that modular stack.
+Full 2.2.0 combines the three modules with their intended priority. The offline build check verifies its exact map set against that modular stack.
 
 ## Local-only module
 
 If you built `build/restore.zip` yourself (see [building.md](building.md)), it goes directly above the 32× pack it repairs:
 
 ```
+restore.zip                              # repaired glow layers, highest priority
 Modernity-32x-S2X-v2.zip
-restore.zip                              # glow layers the 32x pack erased or froze
-Modernity-GTNH-LabPBR-Full-2.1.0.zip
+Modernity-GTNH-LabPBR-Full-2.2.0.zip
 ```
 
 It must sit above the damaged pack, or the pack's blank layer still wins.

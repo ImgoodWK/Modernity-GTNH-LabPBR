@@ -1,41 +1,52 @@
 # Building from source
 
-## Local v2.1 packages
+## Local v2.2 packages
 
 Run these commands from the **repository root**. Use Python 3.10+ with NumPy
 and Pillow 9.1+. Set `GTNH_ROOT` to the GTNH instance containing `options.txt`,
 the client JAR named after the instance folder, `mods/` and `resourcepacks/`.
 The build reads the base packs listed in `ALBEDO_PACKS` in
-`src/build_emissive.py`, with later entries taking precedence. Missing
-textures fall back to the client and archives in `mods/` and `mods/1.7.10/`.
+`src/build_emissive.py`, with later entries taking precedence. Missing textures
+fall back to the client and archives anywhere below `mods/`, including
+mod-owned cache archives.
 
 Place the original published inputs in `resourcepacks/` with their
 `Modernity-GTNH-LabPBR-` prefix. The build needs `Normals-1.0.0.zip`,
 `Metals-1.0.0.zip` and `Emissive-2.1.0.zip`. Verification and previews also
-need `Full-1.0.0.zip` for comparison.
+need `Full-1.0.0.zip` for comparison. For the public manifest and the vanilla
+regression check, also put the [previous release](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.1.0)
+`Modernity-GTNH-LabPBR-Full-2.1.0.zip` in `dist/` or pass its path with `--baseline`.
 
 ```powershell
 $env:GTNH_ROOT = "C:\path\to\GTNH-instance"
 python src/build_v2.py
 python src/qa_v2.py
-python src/audit_coverage.py
+python src/audit_coverage.py --full dist/Modernity-GTNH-LabPBR-Full-2.2.0.zip
+python src/audit_vanilla.py --baseline dist/Modernity-GTNH-LabPBR-Full-2.1.0.zip
+python src/compatibility.py --full dist/Modernity-GTNH-LabPBR-Full-2.2.0.zip --dest docs
 python -m unittest discover -s src -p "test_*.py"
 python src/render_v2.py --overview
 ```
 
-Use `Full-2.1.0` alone or stack `Normals-2.1.0`, `Metals-2.1.0` and
-`Emissive-3.1.0` in order of increasing priority. Archives go under `dist/`.
+Use `Full-2.2.0` alone. For separate modules, order them from highest to lowest
+priority as `Emissive-3.2.0`, `Metals-2.2.0` and `Normals-2.2.0`. Archives go
+under `dist/`.
 Five offline comparison plates go under `dist/preview/`. The optional
 `--overview` combines them with the latest audit results. They use fixed
 lighting, camera and exposure. Pass `--font` a font supporting Chinese text
 if Microsoft YaHei is unavailable. These commands leave the instance unchanged.
 
 New maps are generated from the visible pixels of the local block textures.
-Existing mod companions stay in their original archives. The generator keeps
-Chisel building details, omits plant stages, fluids, particles, sign and letter
-slices outside Chisel, and skips long animation sequences. Reviewed animated
-machine faces can receive one static surface if all complete frames have
-identical alpha. The original animated colour images stay in the source packs.
+Existing mod companions stay in their original archives. For the eight
+SeamLab 1.0 panels with 4× oversized maps, the generator creates matched
+layers from their bases. This exception requires both oversized layers and
+the base to come from the same original JAR. The generator gives signs, lettering and printed circuits subtle relief.
+It skips plant stages, fluids, particles and unreviewed animation sequences.
+Reviewed faces receive one static surface only when every complete frame
+has identical alpha. The usual limit is 48 frames. The reviewed GregTech
+coil and casing families allow up to 128. Static GT++ and TecTech repairs
+fill empty smoothness and reflectance only on selected unlit surfaces,
+preserving the original blue and alpha channels. The original animated colour images stay in the source packs.
 The generator processes Chisel CTM tiles and Railcraft gauges independently
 to avoid sampling across sprite boundaries.
 Legacy MCPatcher coil images remain byte-identical to the older Full archive.
@@ -67,7 +78,8 @@ python src/render_v2.py --overview --vanilla-baseline $previous
 ```
 
 The audit checks decoded surface and emission values after all overrides,
-the preserved channels and CRCs for every companion outside the client list.
+the preserved channels and all vanilla map CRCs against the 2.1.0 baseline.
+For a 2.0.0 baseline it checks the original vanilla pass counts instead.
 The previews simulate lighting offline. Glass shows the front surface only.
 
 ### Cover and pack icons
@@ -95,8 +107,17 @@ Multiple paths can belong to one block and some assets may never render.
 | `coverage_changes.csv` | Before and after counts for priority groups |
 | `coverage_missing.csv` | All remaining gaps with source, dimensions and alpha classification |
 | `coverage_focus.csv` | Unresolved priority paths, header only when all are paired |
-| `coverage_vanilla_1.7.10.csv` | Client block PNGs, layer coverage across three builds and pixel changes from Full 2.0.0 |
+| `coverage_vanilla_1.7.10.csv` | Client block PNGs, layer coverage across three builds and pixel changes from the selected baseline |
 | `coverage_vanilla_summary.json` | Client-only totals for missing pairs, empty channels, changes and opaque square textures |
+
+`compatibility.py` produces the public per-archive and per-namespace manifest.
+It records archive names relative to the client folder, separates nested
+caches from mod archives, and lists each unresolved path in
+`docs/compatibility-gaps.csv`. Metadata comes from `mcmod.info` when available.
+The script compares the installed stack, the 2.1.0 stack, Full alone and the
+replacement stack. It rejects lost effective pairs and checks final layer dimensions
+against each other and against the base or its square animation frame. The release overview
+is maintained in `docs/compatibility-2.2.0.md`.
 
 ## Historical v1 build
 

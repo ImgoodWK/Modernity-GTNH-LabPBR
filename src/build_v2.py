@@ -19,7 +19,7 @@ import vanilla
 
 PREFIX = 'Modernity-GTNH-LabPBR-'
 AUTHOR = 'Imgood'
-VERSIONS = {'Normals': '2.1.0', 'Metals': '2.1.0', 'Emissive': '3.1.0', 'Full': '2.1.0'}
+VERSIONS = {'Normals': '2.2.0', 'Metals': '2.2.0', 'Emissive': '3.2.0', 'Full': '2.2.0'}
 ART = Path(__file__).resolve().parents[1] / 'assets'
 INPUTS = {'Normals': '1.0.0', 'Metals': '1.0.0', 'Emissive': '2.1.0'}
 SFX = ('_s.png', '_n.png')
@@ -69,8 +69,9 @@ class Stack:
         if not self.sources:
             raise FileNotFoundError('No albedo packs found under ' + str(rp))
         client = root / (root.name + '.jar')
-        jars = sorted(p for d in (root/'mods', root/'mods'/'1.7.10')
-                      for p in d.glob('*') if p.suffix.lower() in ('.jar', '.zip'))
+        jars = sorted((p for p in (root/'mods').rglob('*')
+                       if p.is_file() and p.suffix.lower() in ('.jar', '.zip')),
+                      key=lambda p: p.as_posix().casefold())
         if client.exists():
             jars.insert(0, client)
         for path in jars:
@@ -336,6 +337,8 @@ def build(root, dest):
         path = dest / filename(label)
         path.with_suffix('.zip.tmp').replace(path)
     print(dict(counts))
+    (dest/'build-summary.json').write_text(
+        json.dumps(dict(counts), indent=2, sort_keys=True), encoding='utf-8')
 
 
 if __name__ == '__main__':

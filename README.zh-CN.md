@@ -1,12 +1,14 @@
 # Modernity LabPBR
 
-![Modernity LabPBR 2.1.0 封面，作者 Imgood](assets/cover.png)
+![Modernity LabPBR 2.2.0 封面，作者 Imgood](assets/cover.png)
 
-**Full 2.1.0 · 作者 Imgood**
+**Full 2.2.0 · 作者 Imgood**
 
-本轮重点调整原版石材、木材、矿石、玻璃、铁轨和灯光。新版打包方法和离线对比图生成方式见[本地构建指南](docs/building.md#local-v21-packages)。
+本版保留 2.1.0 的原版方块材质优化，补充 GT++、TecTech 等附属模组的表面细节，扩展 Structura 连接纹理、Chisel、路牌和线路的覆盖范围。
 
-为 [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH) 在 GTNH 2.8.x / 2.9.0（Minecraft 1.7.10）上**程序化生成**法线、高光与自发光贴图。
+[下载 Full 2.2.0](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/download/v2.2.0/Modernity-GTNH-LabPBR-Full-2.2.0.zip) · [兼容清单](docs/compatibility-2.2.0.md) · [全部 305 个模组归档](docs/compatibility-mods.csv) · [逐项缺口](docs/compatibility-gaps.csv) · [构建指南](docs/building.md#local-v22-packages)
+
+面向 [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH)。在 GTNH 2.9.3-official 客户端离线模拟替换 Full 后，**34,523 / 38,712（89.18%）** 的方块底图路径同时具备法线和高光，较 2.1.0 增加 5,075 条。Full 单包配齐 75.30%。统计包含其他模组及已启用资源包提供的底图，未做游戏内实测。
 
 Modernity 重画了底图，但不带 `_n` / `_s`，所以开光影时机壳依旧是平的。本项目从 Modernity 自己的贴图生成这些映射，分辨率跟着 Modernity 走，机器外壳于是有了真实的倒角、金属反射和会亮的指示灯。
 
@@ -16,32 +18,32 @@ Modernity 重画了底图，但不带 `_n` / `_s`，所以开光影时机壳依�
 
 ---
 
-## 资源包 · 2.1.0
+## 资源包 · 2.2.0
 
 文件名统一是 `Modernity-GTNH-LabPBR-<模块>-<版本>.zip`。
 
 | | 包 | 内容 | 体积 |
 |---|---|---|---|
-| <img src="assets/icon-full.png" width="40"> | **Full 2.1.0** | 汇集下面三层，按顺序叠加。只装这一包即可 | 52.6 MB |
-| <img src="assets/icon-normals.png" width="40"> | **Normals 2.1.0** | 28,032 张 `_n` + 26,857 张 `_s`，与底图分辨率配对 | 50.8 MB |
-| <img src="assets/icon-metals.png" width="40"> | **Metals 2.1.0** | 5,167 张 `_s`，改进彩色金属反射和表面参数 | 3.7 MB |
-| <img src="assets/icon-emissive.png" width="40"> | **Emissive 3.1.0** | 969 张 `_s`，处理指示灯、屏幕、舱门和灯带 | 0.5 MB |
+| <img src="assets/icon-full.png" width="40"> | **Full 2.2.0** | 汇集下面三层，建议只启用这一包 | 63.0 MB |
+| <img src="assets/icon-normals.png" width="40"> | **Normals 2.2.0** | 33,101 张 `_n` + 29,232 张 `_s`，与底图尺寸配对 | 61.3 MB |
+| <img src="assets/icon-metals.png" width="40"> | **Metals 2.2.0** | 5,167 张 `_s`，改进金属表面参数 | 3.7 MB |
+| <img src="assets/icon-emissive.png" width="40"> | **Emissive 3.2.0** | 969 张 `_s`，处理指示灯、屏幕、舱门和灯带 | 0.5 MB |
 
-**建议装 Full。** 想单独开关某一层再装三个模块；分开装时顺序必须是 `Normals → Metals → Emissive`，顺序错了会被覆盖（见 [docs/load-order.md](docs/load-order.md)）。
+**建议装 Full。** 分开安装模块时从高优先级到低优先级排列为 `Emissive → Metals → Normals`，使灯光和金属层覆盖基础层（见 [docs/load-order.md](docs/load-order.md)）。
 
 ## 前置条件
 
-- GTNH 2.8.x 或 2.9.0，Minecraft 1.7.10（`pack_format: 1`）
+- GTNH（Minecraft 1.7.10，`pack_format: 1`）。本轮客户端贴图核查基于 2.9.3-official
 - [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH) 32× —— 所有映射都是照着它调的
 - [Angelica](https://github.com/GTNewHorizons/Angelica) —— 提供 `AtlasPBRLoader`
 - Complementary 光影 r5.5+，且 **`RP_SUPPORT=3`**
 
-其他 GTNH 底图包也能用：映射分辨率跟着你的包栈走。只是全部验证都是在 Modernity 上做的。
+发布包的贴图尺寸按构建时的 Modernity 组合确定。使用其他分辨率的底图时，请先确认尺寸匹配。
 
 ## 安装
 
-1. 从 [2.1.0 发布页](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.1.0) 下载 `Modernity-GTNH-LabPBR-Full-2.1.0.zip`，放进 `.minecraft/resourcepacks/`
-2. 选项 → 资源包 → 启用，并确保它排在材质包**之下**——本包不含底图，只补材质包没有定义的 `_n` / `_s`
+1. 从 [2.2.0 发布页](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.2.0) 下载 `Modernity-GTNH-LabPBR-Full-2.2.0.zip`，放进 `.minecraft/resourcepacks/`
+2. 选项 → 资源包 → 停用旧版 Full 和分包，启用新版 Full，放在 Modernity 等底图包**下方**
 3. `F3+T` 重载
 
 ## 效果

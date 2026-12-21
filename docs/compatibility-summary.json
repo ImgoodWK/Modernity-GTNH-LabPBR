@@ -1,0 +1,80 @@
+{
+  "target": "GTNH 2.9.3-official",
+  "minecraft": "1.7.10",
+  "mod_archives": 305,
+  "mod_archives_with_block_bases": 136,
+  "supplemental_archives": 2,
+  "active_resource_packs": [
+    "Modernity-GTNH-LabPBR-Full-1.0.0.zip",
+    "1UU-Tex-2.9x",
+    "Modernity-2.9.x-2026-10-26.zip",
+    "Modernity-GTNH-Dark-UI-2026-11-02.zip",
+    "AE2-Dark-Mode.v.1.24.zip",
+    "Modernity-32x-S2X-v2.zip",
+    "Modernity32x-Restore-v1.zip",
+    "ProceduralNormals-CoilHD-64x-v1.zip",
+    "Structura-128x-v1.zip"
+  ],
+  "unavailable_packs": [
+    "Structura-128x-v1.zip"
+  ],
+  "resource_namespaces": 172,
+  "fully_paired_namespaces": 97,
+  "unique_block_texture_paths": 38712,
+  "baseline": "Modernity-GTNH-LabPBR-Full-2.1.0.zip",
+  "release": "Modernity-GTNH-LabPBR-Full-2.2.0.zip",
+  "gains_over_installed": 9413,
+  "gains_over_baseline": 5075,
+  "lost_pairs": 0,
+  "effective_pair_dimension_conflicts": 0,
+  "removed_layers_without_base": [
+    "assets/gtsr/textures/blocks/shattered_glass_base_n.png",
+    "assets/gtsr/textures/blocks/shattered_glass_base_s.png",
+    "assets/gtsr/textures/blocks/shattered_glass_top_n.png",
+    "assets/gtsr/textures/blocks/shattered_glass_top_s.png",
+    "assets/gtsr/textures/blocks/shattered_glass_top_side_n.png",
+    "assets/gtsr/textures/blocks/shattered_glass_top_side_s.png",
+    "assets/gtsr/textures/blocks/shattered_spike_cluster_n.png",
+    "assets/gtsr/textures/blocks/shattered_spike_cluster_s.png"
+  ],
+  "remaining": 4189,
+  "remaining_by_reason": {
+    "作物、植被或菌类": 2701,
+    "全透明占位图": 529,
+    "流体": 460,
+    "轮廓变化的连接纹理": 114,
+    "物品、模板、特效或备用图": 88,
+    "太空电梯双帧闪灯，轮廓变化": 80,
+    "轮廓变化的动画": 60,
+    "瓶装混沌长动画（128 帧）": 26,
+    "电视长动画": 25,
+    "火焰动画": 24,
+    "粒子": 22,
+    "楼梯和斜面图标": 16,
+    "空标记模板": 15,
+    "特效图层": 13,
+    "星框长动画（120 帧）": 6,
+    "无线连接器动画，轮廓变化": 4,
+    "特殊大幅图标": 2,
+    "地狱火动画，轮廓变化": 2,
+    "机器状态动画，轮廓变化": 1,
+    "玻璃长动画（64 帧）": 1
+  },
+  "note": "Exact case-sensitive paths in textures/blocks. Presence does not prove in-game use.",
+  "installed": {
+    "pairs": 25110,
+    "percent": 64.86
+  },
+  "baseline_stack": {
+    "pairs": 29448,
+    "percent": 76.07
+  },
+  "full_alone": {
+    "pairs": 29151,
+    "percent": 75.3
+  },
+  "release_stack": {
+    "pairs": 34523,
+    "percent": 89.18
+  }
+}

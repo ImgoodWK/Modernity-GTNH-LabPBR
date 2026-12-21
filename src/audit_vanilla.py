@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 import numpy as np
 
-from audit_coverage import index, write_csv
+from audit_coverage import index, inventory, write_csv
 from build_v2 import PREFIX, SFX, VERSIONS, filename
 from vanilla import BASE, pixels
 
@@ -42,18 +42,24 @@ def audit(root, dest, baseline):
     client = root / (root.name + '.jar')
     paths = sorted(p for p in index(client) if p.startswith(BASE))
     totals, gaps, rows = Counter(), Counter(), []
+    available = set(inventory(root, baseline)[0])
     with (ZipFile(client) as jar,
           ZipFile(root / 'resourcepacks' / (PREFIX+'Full-1.0.0.zip')) as v1,
           ZipFile(baseline) as old, ZipFile(dest / filename('Full')) as new):
         before = json.loads(old.read('pbr-build.json'))['version']
         info = json.loads(new.read('pbr-build.json'))
-        assert before == '2.0.0' and info['version'] == VERSIONS['Full']
+        assert info['version'] == VERSIONS['Full']
         old_crc, new_crc = ({f.filename: f.CRC for f in z.infolist()
                              if f.filename.endswith(SFX)} for z in (old, new))
-        assert old_crc.keys() == new_crc.keys(), 'Full companion paths changed'
-        changed = {k for k in old_crc if old_crc[k] != new_crc[k]}
-        outside = changed - {p[:-4]+s for p in paths for s in SFX}
-        assert not outside, f'Non-vanilla changes: {sorted(outside)[:5]}'
+        removed = old_crc.keys() - new_crc.keys()
+        unsupported_removed = {k for k in removed if k[:-6]+'.png' in available}
+        assert not unsupported_removed, f'Existing sprite maps removed: {sorted(unsupported_removed)[:5]}'
+        changed = {k for k in old_crc.keys() & new_crc.keys() if old_crc[k] != new_crc[k]}
+        vanilla_maps = {p[:-4]+s for p in paths for s in SFX}
+        outside = changed - vanilla_maps
+        if before == '2.1.0':
+            assert not ((changed | removed | (new_crc.keys()-old_crc.keys())) & vanilla_maps), (
+                '2.2 must preserve the vanilla pass from 2.1')
         for path in paths:
             stem, name = path[:-4], path[len(BASE):-4]
             raw = pixels(jar.read(path))
@@ -67,15 +73,20 @@ def audit(root, dest, baseline):
                 gaps[group] += 1
                 continue
             totals['paired'] += 1
-            n0, n1 = (pixels(z.read(stem+'_n.png')) for z in (old, new))
-            s0, s1 = (pixels(z.read(stem+'_s.png')) for z in (old, new))
-            assert np.array_equal(n0[:, :, 2:], n1[:, :, 2:]), f'AO/height changed: {name}'
-            assert np.array_equal(s0[:, :, 2], s1[:, :, 2]), f'Blue mask changed: {name}'
-            empty0, empty1 = (not s[:, :, :2].any() for s in (s0, s1))
-            normal = not np.array_equal(n0, n1)
-            surface = not np.array_equal(s0[:, :, :2], s1[:, :, :2])
-            light = not np.array_equal(emission(s0), emission(s1))
-            assert not empty1 or empty0, f'Surface lost: {name}'
+            n1, s1 = (pixels(new.read(stem+'_n.png')), pixels(new.read(stem+'_s.png')))
+            old_paired = status(old, stem) == '两层齐全'
+            if old_paired:
+                n0, s0 = (pixels(old.read(stem+'_n.png')), pixels(old.read(stem+'_s.png')))
+                assert np.array_equal(n0[:, :, 2:], n1[:, :, 2:]), f'AO/height changed: {name}'
+                assert np.array_equal(s0[:, :, 2], s1[:, :, 2]), f'Blue mask changed: {name}'
+                empty0, empty1 = (not s[:, :, :2].any() for s in (s0, s1))
+                normal = not np.array_equal(n0, n1)
+                surface = not np.array_equal(s0[:, :, :2], s1[:, :, :2])
+                light = not np.array_equal(emission(s0), emission(s1))
+                assert not empty1 or empty0, f'Surface lost: {name}'
+            else:
+                empty0, empty1 = True, not s1[:, :, :2].any()
+                normal, surface, light = True, not empty1, bool(emission(s1).any())
             totals['empty_before'] += empty0
             totals['empty_after'] += empty1
             totals['opaque_square_with_surface'] += int(opaque and not empty1)
@@ -86,16 +97,17 @@ def audit(root, dest, baseline):
             totals['vanilla_empty_surfaces_filled'] += empty0 and not empty1
             rows.append([*row, *('全零' if empty else '有值' for empty in (empty0, empty1)),
                          *('是' if b else '否' for b in (normal, surface, light)), '', path])
-        for key in ('vanilla_materials', 'vanilla_empty_surfaces_filled', 'vanilla_lights'):
-            assert totals[key] == info['processing'].get(key, 0), f'Count mismatch: {key}'
         assert totals['opaque_square_with_surface'] == totals['opaque_square']
+        if before == '2.0.0':
+            for key in ('vanilla_materials', 'vanilla_empty_surfaces_filled', 'vanilla_lights'):
+                assert totals[key] == info['processing'][key], key
     write_csv(dest/'coverage_vanilla_1.7.10.csv',
               ['原版贴图', 'Full 1.0.0', 'Full '+before, 'Full '+info['version'],
                '客户端原图全不透明且方形', '旧版光滑度与反射通道', '新版光滑度与反射通道',
                '法线方向变化', '表面参数变化', '发光变化', '缺图分类', '资源路径'], rows)
     summary = dict(baseline=before, version=info['version'], total=len(paths),
                    paired_percent=round(100*totals['paired']/len(paths), 2),
-                   missing=gaps, non_vanilla_changes=len(outside), **totals)
+                   missing=gaps, non_vanilla_changes=len(outside), removed_paths=len(removed), **totals)
     report = json.dumps(summary, indent=2, ensure_ascii=False)
     (dest/'coverage_vanilla_summary.json').write_text(report+'\n', encoding='utf-8')
     print(report)

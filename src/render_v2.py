@@ -197,7 +197,7 @@ def render(pack, albedo, key, geo, night, size, namespace='gregtech'):
     return Image.fromarray(np.rint(255*img).astype('uint8')).resize((390, 390), Image.Resampling.LANCZOS)
 
 
-def board(before, after, source, dest, section, scale, font):
+def board(before, after, source, dest, section, scale, font, client):
     tag, title, rows = section
     vanilla = tag.startswith('vanilla_')
     dark = tag in ('lights', 'vanilla_lights')
@@ -208,7 +208,7 @@ def board(before, after, source, dest, section, scale, font):
     def label(x, y, s, fs, color='#edf2f5', anchor='lm'):
         d.text((x,y), s, fill=color, font=ImageFont.truetype(str(font), fs), anchor=anchor)
     label(48, 52, title, 38)
-    label(1712, 53, 'MODERNITY    /    LabPBR     +     GTNH 2.9.0      /      '+AUTHOR, 23, '#96abbd', 'rm')
+    label(1712, 53, 'MODERNITY    /    LabPBR     +     GTNH '+client+'      /      '+AUTHOR, 23, '#96abbd', 'rm')
     d.line((48, 99, 1712, 99), '#3c4956', 2)
     for idx, row in enumerate(rows):
         name, key = row[:2]
@@ -242,7 +242,7 @@ def board(before, after, source, dest, section, scale, font):
     page.save(dest/(tag+'.png'))
 
 
-def overview(folder, font, facts):
+def overview(folder, font, facts, client):
     """Show the paired coverage audit alongside all five offline comparisons."""
     page = Image.new('RGB', (3520, 3360), '#10171f')
     draw = ImageDraw.Draw(page)
@@ -251,7 +251,7 @@ def overview(folder, font, facts):
                   anchor=anchor)
     accent, muted = '#5fe0c2', '#afbfcb'
     before, after = facts['previous_stack'], facts['stack']
-    label(60, 72, 'MODERNITY    /    LabPBR   '+VERSIONS['Full']+'       +       GTNH   2.9.0', 38, accent)
+    label(60, 72, 'MODERNITY    /    LabPBR   '+VERSIONS['Full']+'       +       GTNH   '+client, 38, accent)
     label(55, 204, '方块材质覆盖与渲染对比', 86)
     label(60, 321, f"本机 {after['total']:,} 条方块底图路径，统计同时具备法线和光泽层的比例", 39, muted)
     for idx, (name, row, color) in enumerate((('旧版', before, muted), ('新版', after, accent))):
@@ -284,6 +284,7 @@ if __name__ == '__main__':
                    help='Include a comparison sheet using the latest coverage audit')
     p.add_argument('--vanilla-baseline', type=Path, help='Previous Full ZIP for vanilla comparisons')
     opt = p.parse_args()
+    client = opt.root.name.removeprefix('GTNH ')
     rp = opt.root/'resourcepacks'
     folder = opt.dest/'preview'
     folder.mkdir(exist_ok=True, parents=True)
@@ -292,18 +293,18 @@ if __name__ == '__main__':
         new = context.enter_context(ZipFile(opt.dest/filename('Full')))
         alb = Stack(opt.root, context)
         for section in CASES:
-            board(old, new, alb, folder, section, opt.scale, opt.font)
+            board(old, new, alb, folder, section, opt.scale, opt.font, client)
             print(section[0], flush=True)
         if opt.vanilla_baseline:
             baseline = context.enter_context(ZipFile(opt.vanilla_baseline))
             sheet = Image.new('RGB', (3520, 2240))
             for idx, section in enumerate(VANILLA_CASES):
-                board(baseline, new, alb, folder, section, opt.scale, opt.font)
+                board(baseline, new, alb, folder, section, opt.scale, opt.font, client)
                 with Image.open(folder/(section[0]+'.png')) as part:
                     sheet.paste(part, (1760*(idx % 2), 1120*(idx // 2)))
                 print(section[0], flush=True)
             sheet.save(folder/'vanilla.png')
     if opt.overview:
         facts = json.loads((opt.dest/'coverage_summary.json').read_text(encoding='utf-8'))
-        overview(folder, opt.font, facts)
+        overview(folder, opt.font, facts, client)
         print('overview', flush=True)

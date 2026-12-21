@@ -10,14 +10,15 @@ from zipfile import ZipFile
 from PIL import Image
 
 from build_v2 import ART, AUTHOR, PREFIX, SFX, Stack, VERSIONS, filename
-from fill_maps import png_size, source_pixels
+from fill_maps import oversized_seamlab, png_size, source_pixels
 
 
 def check_new_maps(root, entries, added):
     """Verify new layers against the actual base image and any native companion."""
     with ExitStack() as context:
         stack = Stack(root, context)
-        conflicts = added.intersection(stack.sources)
+        conflicts = {key for key in added.intersection(stack.sources)
+                     if not oversized_seamlab(key[:-6], stack)}
         assert not conflicts, f'overwritten native maps: {sorted(conflicts)[:5]}'
         for stem in sorted({p[:-6] for p in added}):
             base = stem + '.png'

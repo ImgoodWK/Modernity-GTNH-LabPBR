@@ -1,0 +1,173 @@
+﻿资源域,底图PNG路径数,原客户端栈配对,Full 2.1.0组合配对,Full 2.2.0单包配对,Full 2.2.0组合配对,较2.1.0新增配对,未配齐路径数,剩余路径核查说明,包含该资源域的模组归档,生效底图来源
+structura,6858,1499,2675,896,6268,3593,590,全透明占位图 445 / 轮廓变化的连接纹理 114 / 楼梯和斜面图标 16 / 空标记模板 15,mods/structura-0.94.0-dev.jar,structura-0.94.0-dev.jar
+gregtech,5808,5486,5511,5531,5531,20,277,流体 262 / 全透明占位图 15,mods/Computronics-1.9.13-GTNH.jar | mods/GTNewHorizonsCoreMod-2.9.108.jar | mods/TwistSpaceTechnology-0.8.6.jar | mods/gregtech-5.09.54.279.jar | mods/hydroenergy-1.4.26.jar | mods/sciencenotleisure-0.2.8.jar,Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip | ProceduralNormals-CoilHD-64x-v1.zip | TwistSpaceTechnology-0.8.6.jar | gregtech-5.09.54.279.jar
+chisel,4045,3323,3617,4027,4027,410,18,粒子 11 / 全透明占位图 4 / 流体 3,mods/1hyperdimensionaltech-e78b239-main+e78b2398c0-dirty-htfix.jar | mods/chisel-2.17.39-GTNH.jar,1hyperdimensionaltech-e78b239-main+e78b2398c0-dirty-htfix.jar | Modernity-32x-S2X-v2.zip | chisel-2.17.39-GTNH.jar
+extratrees,1163,336,1060,1124,1124,64,39,作物、植被或菌类 34 / 全透明占位图 4 / 流体 1,mods/binnie-mods-2.6.54.jar,Modernity-32x-S2X-v2.zip | binnie-mods-2.6.54.jar
+minecraft,978,813,905,905,905,0,73,作物、植被或菌类 63 / 流体 4 / 火焰动画 4 / 粒子 2,mods/VillageNames-4.5.22-GTNH.jar | mods/bugtorch-1.3.1.jar | mods/etfuturum-2.6.68-GTNH.jar | mods/gtnhlib-0.11.60.jar,Modernity-2.9.x-2026-10-26.zip | Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip | VillageNames-4.5.22-GTNH.jar | bugtorch-1.3.1.jar | etfuturum-2.6.68-GTNH.jar | gtnhlib-0.11.60.jar
+botany,961,253,636,668,668,32,293,作物、植被或菌类 284 / 全透明占位图 9,mods/binnie-mods-2.6.54.jar,Modernity-32x-S2X-v2.zip | binnie-mods-2.6.54.jar
+miscutils,771,736,737,737,737,0,34,流体 26 / 作物、植被或菌类 6 / 地狱火动画，轮廓变化 2,mods/gregtech-5.09.54.279.jar | mods/sciencenotleisure-0.2.8.jar,Modernity-2.9.x-2026-10-26.zip | Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip | gregtech-5.09.54.279.jar
+gtsr,762,626,663,684,684,21,78,轮廓变化的动画 56 / 作物、植被或菌类 21 / 流体 1,mods/gtsr-v2.2.47.jar,gtsr-v2.2.47.jar
+tinker,742,605,686,686,686,0,56,作物、植被或菌类 36 / 流体 17 / 全透明占位图 3,mods/TConstruct-1.14.126-GTNH.jar | mods/TwilightForest-2.7.47.jar,Modernity-32x-S2X-v2.zip | TConstruct-1.14.126-GTNH.jar | TwilightForest-2.7.47.jar
+cropsnh,733,132,139,139,139,0,594,作物、植被或菌类 593 / 机器状态动画，轮廓变化 1,mods/OTHTechnology-2.2.1.1.jar | mods/TwistSpaceTechnology-0.8.6.jar | mods/cropsnh-2.0.143.jar,Modernity-32x-S2X-v2.zip | OTHTechnology-2.2.1.1.jar | TwistSpaceTechnology-0.8.6.jar | cropsnh-2.0.143.jar
+ic2,716,286,352,352,352,0,364,作物、植被或菌类 346 / 流体 18,mods/industrialcraft-2-2.2.828-experimental.jar,Modernity-32x-S2X-v2.zip | industrialcraft-2-2.2.828-experimental.jar
+roadstuff,705,415,415,705,705,290,0,,mods/1RoadStuff-mc1.7.10-1.0.2-final.jar,1RoadStuff-mc1.7.10-1.0.2-final.jar
+appliedenergistics2,680,639,672,672,672,0,8,物品、模板、特效或备用图 7 / 全透明占位图 1,mods/appliedenergistics2-rv3-beta-1104-GTNH.jar,Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip | appliedenergistics2-rv3-beta-1104-GTNH.jar
+projectred,600,313,450,587,587,137,13,作物、植被或菌类 9 / 流体 4,mods/ProjRed-4.12.53-GTNH.jar,Modernity-32x-S2X-v2.zip | ProjRed-4.12.53-GTNH.jar
+botania,588,374,376,377,377,1,211,作物、植被或菌类 206 / 物品、模板、特效或备用图 4 / 全透明占位图 1,mods/Botania-1.13.46-GTNH.jar,Botania-1.13.46-GTNH.jar | Modernity-32x-S2X-v2.zip
+ztones,552,536,552,552,552,0,0,,mods/Ztones-1.7.10-2.2.2.jar,Modernity-32x-S2X-v2.zip | Ztones-1.7.10-2.2.2.jar
+nuclearcontrol,528,514,528,528,528,0,0,,mods/IC2NuclearControl-2.7.17.jar,IC2NuclearControl-2.7.17.jar
+harvestcraft,525,95,95,95,95,0,430,作物、植被或菌类 430,mods/harvestcraft-1.3.15-GTNH.jar,Modernity-32x-S2X-v2.zip | harvestcraft-1.3.15-GTNH.jar
+biomesoplenty,516,380,389,390,390,1,126,作物、植被或菌类 107 / 物品、模板、特效或备用图 11 / 流体 6 / 全透明占位图 2,mods/BiomesOPlenty-1.7.10-2.1.0.2308-universal.jar | mods/etfuturum-2.6.68-GTNH.jar,BiomesOPlenty-1.7.10-2.1.0.2308-universal.jar | Modernity-32x-S2X-v2.zip | etfuturum-2.6.68-GTNH.jar
+sciencenotleisure,509,385,390,508,508,118,1,流体 1,mods/sciencenotleisure-0.2.8.jar,Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip | sciencenotleisure-0.2.8.jar
+enderio,410,349,371,379,379,8,31,物品、模板、特效或备用图 17 / 流体 13 / 全透明占位图 1,mods/EnderIO-2.10.56.jar,EnderIO-2.10.56.jar | Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip
+twilightforest,386,342,365,365,365,0,21,作物、植被或菌类 18 / 全透明占位图 3,mods/TwilightForest-2.7.47.jar,Modernity-32x-S2X-v2.zip | TwilightForest-2.7.47.jar
+natura,372,278,300,300,300,0,72,作物、植被或菌类 68 / 物品、模板、特效或备用图 3 / 全透明占位图 1,mods/Natura-2.8.26.jar,Modernity-32x-S2X-v2.zip | Natura-2.8.26.jar
+forestry,341,271,305,305,305,0,36,作物、植被或菌类 26 / 流体 10,mods/Forestry-4.11.42.jar | mods/gregtech-5.09.54.279.jar,Forestry-4.11.42.jar | Modernity-32x-S2X-v2.zip | gregtech-5.09.54.279.jar
+extrautils,329,192,318,318,318,0,11,全透明占位图 10 / 作物、植被或菌类 1,mods/extrautilities-1.2.12.jar,Modernity-32x-S2X-v2.zip | extrautilities-1.2.12.jar
+storagedrawersforestry,290,290,290,290,290,0,0,,mods/StorageDrawers-2.2.31-GTNH.jar,StorageDrawers-2.2.31-GTNH.jar
+gtneioreplugin,270,264,270,270,270,0,0,,mods/OTHTechnology-2.2.1.1.jar | mods/gregtech-5.09.54.279.jar,Modernity-32x-S2X-v2.zip | OTHTechnology-2.2.1.1.jar | gregtech-5.09.54.279.jar
+galaxyspace,264,243,251,251,251,0,13,作物、植被或菌类 12 / 流体 1,mods/GalaxySpace-1.1.144.4-GTNH.jar,GalaxySpace-1.1.144.4-GTNH.jar | Modernity-32x-S2X-v2.zip
+thaumcraft,249,155,233,234,234,1,15,作物、植被或菌类 13 / 全透明占位图 1 / 轮廓变化的动画 1,mods/Thaumcraft-1.7.10-4.2.3.5.jar,Modernity-32x-S2X-v2.zip | Thaumcraft-1.7.10-4.2.3.5.jar
+railcraft,238,137,234,234,234,0,4,流体 3 / 轮廓变化的动画 1,mods/Railcraft-9.17.39.jar,Modernity-32x-S2X-v2.zip | Railcraft-9.17.39.jar
+witchery,228,175,201,201,201,0,27,作物、植被或菌类 17 / 流体 7 / 全透明占位图 1 / 物品、模板、特效或备用图 1 / 轮廓变化的动画 1,mods/etfuturum-2.6.68-GTNH.jar | mods/witchery-1.7.10-0.24.1.jar,Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip | etfuturum-2.6.68-GTNH.jar | witchery-1.7.10-0.24.1.jar
+bpp,223,0,0,0,0,0,223,作物、植被或菌类 223,,Modernity-32x-S2X-v2.zip
+thaumicbases,219,122,138,138,138,0,81,作物、植被或菌类 78 / 全透明占位图 2 / 物品、模板、特效或备用图 1,mods/Thaumic-Based-1.9.24.jar,Modernity-32x-S2X-v2.zip | Thaumic-Based-1.9.24.jar
+logisticspipes,210,200,209,209,209,0,1,全透明占位图 1,mods/logisticspipes-1.5.39-GTNH.jar,Modernity-32x-S2X-v2.zip | logisticspipes-1.5.39-GTNH.jar
+storagedrawersmisc,208,208,208,208,208,0,0,,mods/StorageDrawers-2.2.31-GTNH.jar,StorageDrawers-2.2.31-GTNH.jar
+gtnhcommunitymod,203,147,149,168,168,19,35,瓶装混沌长动画（128 帧） 26 / 星框长动画（120 帧） 6 / 全透明占位图 1 / 流体 1 / 玻璃长动画（64 帧） 1,mods/TwistSpaceTechnology-0.8.6.jar,Modernity-32x-S2X-v2.zip | TwistSpaceTechnology-0.8.6.jar
+galacticraftcore,180,147,174,174,174,0,6,流体 4 / 全透明占位图 2,mods/Galacticraft-3.4.41-GTNH.jar,Galacticraft-3.4.41-GTNH.jar | Modernity-32x-S2X-v2.zip
+malisisdoors,161,145,161,161,161,0,0,,mods/malisisdoors-1.19.13-GTNH.jar,Modernity-32x-S2X-v2.zip | malisisdoors-1.19.13-GTNH.jar
+modernmarkings,147,5,5,147,147,142,0,,mods/modernmarkings-0.3.13-1.7.10.jar,modernmarkings-0.3.13-1.7.10.jar
+opencomputers,145,113,138,145,145,7,0,,mods/OpenComputers-1.12.72-GTNH.jar,OpenComputers-1.12.72-GTNH.jar
+gtnhintergalactic,141,59,61,61,61,0,80,太空电梯双帧闪灯，轮廓变化 80,mods/gregtech-5.09.54.279.jar,Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip
+hardcoreenderexpansion,140,123,131,131,131,0,9,作物、植被或菌类 8 / 全透明占位图 1,mods/HardcoreEnderExpansion-1.12.34-GTNH.jar,HardcoreEnderExpansion-1.12.34-GTNH.jar | Modernity-32x-S2X-v2.zip
+storagedrawers,138,132,138,138,138,0,0,,mods/StorageDrawers-2.2.31-GTNH.jar,Modernity-32x-S2X-v2.zip | StorageDrawers-2.2.31-GTNH.jar
+storagedrawersbop,138,138,138,138,138,0,0,,mods/StorageDrawers-2.2.31-GTNH.jar,Modernity-32x-S2X-v2.zip | StorageDrawers-2.2.31-GTNH.jar
+storagedrawersnatura,130,130,130,130,130,0,0,,mods/StorageDrawers-2.2.31-GTNH.jar,StorageDrawers-2.2.31-GTNH.jar
+buildcrafttransport,129,19,126,127,127,1,2,物品、模板、特效或备用图 2,mods/buildcraft-7.1.66.jar,buildcraft-7.1.66.jar
+openblocks,127,82,127,127,127,0,0,,mods/OpenBlocks-1.12.26-GTNH.jar,Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip | OpenBlocks-1.12.26-GTNH.jar
+gtswn,124,30,39,115,115,76,9,全透明占位图 5 / 无线连接器动画，轮廓变化 4,mods/gtswn-v2.1.13.jar,gtswn-v2.1.13.jar
+goodgenerator,123,93,93,93,93,0,30,流体 30,mods/gregtech-5.09.54.279.jar,Modernity-32x-S2X-v2.zip
+storagedrawerserebus,120,110,120,120,120,0,0,,mods/StorageDrawers-2.2.31-GTNH.jar,StorageDrawers-2.2.31-GTNH.jar
+myctmlib,114,18,27,99,99,72,15,粒子 9 / 物品、模板、特效或备用图 6,mods/1MyCTMLib-1.5.2-292.jar,1MyCTMLib-1.5.2-292.jar | Modernity-32x-S2X-v2.zip
+ae2fc,111,41,111,111,111,0,0,,mods/ae2fc-1.6.3-gtnh.jar,Modernity-32x-S2X-v2.zip | ae2fc-1.6.3-gtnh.jar
+gtit,111,85,86,86,86,0,25,电视长动画 25,mods/gtit-v2.1.2.jar,gtit-v2.1.2.jar
+etfuturum,105,104,104,104,104,0,1,作物、植被或菌类 1,mods/etfuturum-2.6.68-GTNH.jar,Modernity-32x-S2X-v2.zip | etfuturum-2.6.68-GTNH.jar
+dreamcraft,98,72,80,80,80,0,18,流体 18,mods/GTNewHorizonsCoreMod-2.9.108.jar,GTNewHorizonsCoreMod-2.9.108.jar | Modernity-32x-S2X-v2.zip
+automagy,96,72,96,96,96,0,0,,mods/Automagy-0.29.8-GTNH.jar,Automagy-0.29.8-GTNH.jar | Modernity-32x-S2X-v2.zip
+kekztech,92,82,92,92,92,0,0,,mods/gregtech-5.09.54.279.jar,Modernity-32x-S2X-v2.zip | gregtech-5.09.54.279.jar
+ttinkerer,91,37,41,41,41,0,50,作物、植被或菌类 31 / 火焰动画 18 / 全透明占位图 1,mods/ThaumicTinkerer-2.12.36.jar,Modernity-32x-S2X-v2.zip | ThaumicTinkerer-2.12.36.jar
+thaumichorizons,90,90,90,90,90,0,0,,mods/ThaumicHorizons-1.8.30.jar,Modernity-32x-S2X-v2.zip | ThaumicHorizons-1.8.30.jar
+stevescarts,82,72,82,82,82,0,0,,mods/StevesCarts-2.3.15.jar,StevesCarts-2.3.15.jar
+ae2stuff,81,81,81,81,81,0,0,,,Modernity-32x-S2X-v2.zip
+carpentersblocks,81,39,78,78,78,0,3,物品、模板、特效或备用图 2 / 全透明占位图 1,mods/CarpentersBlocks-3.7.3-GTNH.jar,CarpentersBlocks-3.7.3-GTNH.jar | Modernity-32x-S2X-v2.zip
+draconicevolution,80,79,79,79,79,0,1,全透明占位图 1,mods/Draconic-Evolution-1.5.38-GTNH.jar,Draconic-Evolution-1.5.38-GTNH.jar | Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip
+amunra,77,57,72,72,72,0,5,作物、植被或菌类 5,mods/AmunRa-GC-0.8.15.jar,AmunRa-GC-0.8.15.jar | Modernity-32x-S2X-v2.zip
+emt,74,66,71,71,71,0,3,物品、模板、特效或备用图 2 / 全透明占位图 1,mods/EMT-1.7.27.jar,EMT-1.7.27.jar | Modernity-32x-S2X-v2.zip
+ae2thing,73,59,62,73,73,11,0,,mods/ae2thing-1.4.9.jar,Modernity-32x-S2X-v2.zip | ae2thing-1.4.9.jar
+wtct,66,47,66,66,66,0,0,,mods/wtct-1.0.63-rc1.jar,wtct-1.0.63-rc1.jar
+thaumicboots,64,49,56,56,56,0,8,物品、模板、特效或备用图 8,mods/thaumicboots-1.5.13.jar,thaumicboots-1.5.13.jar
+bartworks,63,63,63,63,63,0,0,,mods/gregtech-5.09.54.279.jar,Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip
+catwalks,63,4,49,49,49,0,14,物品、模板、特效或备用图 11 / 全透明占位图 3,mods/catwalks-2.4.2-GTNH.jar,Modernity-32x-S2X-v2.zip | catwalks-2.4.2-GTNH.jar
+thaumicinsurgence,60,45,52,52,52,0,8,物品、模板、特效或备用图 8,mods/thaumicinsurgence-0.4.1.jar,thaumicinsurgence-0.4.1.jar
+alchemicalwizardry,58,58,58,58,58,0,0,,mods/BloodMagic-1.9.21.jar,BloodMagic-1.9.21.jar | Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip
+computronics,55,38,55,55,55,0,0,,mods/Computronics-1.9.13-GTNH.jar,Computronics-1.9.13-GTNH.jar
+fether,55,11,16,16,16,0,39,作物、植被或菌类 39,mods/fether-2.0.9.jar,fether-2.0.9.jar
+galacticraftasteroids,54,51,54,54,54,0,0,,mods/Galacticraft-3.4.41-GTNH.jar,Galacticraft-3.4.41-GTNH.jar | Modernity-32x-S2X-v2.zip
+thaumicexploration,54,30,45,46,46,1,8,作物、植被或菌类 4 / 火焰动画 2 / 全透明占位图 1 / 轮廓变化的动画 1,mods/Thaumic-Exploration-1.5.29-GTNH.jar,Thaumic-Exploration-1.5.29-GTNH.jar
+buildcraftbuilders,52,29,52,52,52,0,0,,mods/buildcraft-7.1.66.jar,buildcraft-7.1.66.jar
+carpentersblockscachedresources,48,0,0,48,48,48,0,,mods/carpentersblocks/CarpentersBlocksCachedResources.zip,CarpentersBlocksCachedResources.zip
+thaumicenergistics,48,45,48,48,48,0,0,,mods/thaumicenergistics-1.8.2-GTNH.jar,Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip | thaumicenergistics-1.8.2-GTNH.jar
+witchinggadgets,47,42,45,45,45,0,2,作物、植被或菌类 1 / 流体 1,mods/WitchingGadgets-1.8.55-GTNH.jar,WitchingGadgets-1.8.55-GTNH.jar
+randomthings,46,38,44,44,44,0,2,全透明占位图 1 / 物品、模板、特效或备用图 1,mods/RandomThings-2.7.15.jar,Modernity-32x-S2X-v2.zip | RandomThings-2.7.15.jar
+galacticraftmars,43,36,38,38,38,0,5,作物、植被或菌类 3 / 流体 2,mods/Galacticraft-3.4.41-GTNH.jar,Galacticraft-3.4.41-GTNH.jar | Modernity-32x-S2X-v2.zip
+proghatches,42,41,42,42,42,0,0,,mods/programmablehatches-0.2.1p14.jar,Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip | programmablehatches-0.2.1p14.jar
+openmodularturrets,41,35,41,41,41,0,0,,mods/OpenModularTurrets-2.4.8.jar,OpenModularTurrets-2.4.8.jar
+gendustry,39,33,33,33,33,0,6,流体 6,mods/gendustry-1.9.14-GTNH.jar,Modernity-32x-S2X-v2.zip
+reavaritia,39,39,39,39,39,0,0,,mods/sciencenotleisure-0.2.8.jar,Modernity-32x-S2X-v2.zip
+tmechworks,37,34,37,37,37,0,0,,mods/TMechworks-0.4.2.jar,TMechworks-0.4.2.jar
+metalbarrels,36,36,36,36,36,0,0,,mods/etfuturum-2.6.68-GTNH.jar,Modernity-32x-S2X-v2.zip
+villagenames,34,34,34,34,34,0,0,,mods/VillageNames-4.5.22-GTNH.jar,VillageNames-4.5.22-GTNH.jar
+123technology,33,21,27,27,27,0,6,作物、植被或菌类 4 / 特殊大幅图标 2,mods/OTHTechnology-2.2.1.1.jar,OTHTechnology-2.2.1.1.jar
+bloodarsenal,32,27,30,30,30,0,2,流体 2,mods/BloodArsenal-1.5.12.jar,BloodArsenal-1.5.12.jar | Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip
+remoteio,32,16,31,31,31,0,1,全透明占位图 1,mods/RemoteIO-2.7.12.jar,Modernity-32x-S2X-v2.zip | RemoteIO-2.7.12.jar
+buildcraftfactory,30,16,30,30,30,0,0,,mods/buildcraft-7.1.66.jar,buildcraft-7.1.66.jar
+ironchest,30,27,30,30,30,0,0,,mods/IronChest-6.1.13.jar,IronChest-6.1.13.jar | Modernity-32x-S2X-v2.zip
+irontank,30,0,30,30,30,0,0,,mods/irontanks-1.4.7.jar,irontanks-1.4.7.jar
+jabba,28,22,28,28,28,0,0,,mods/JABBA-1.5.25.jar,JABBA-1.5.25.jar | Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip
+stevesfactory,28,28,28,28,28,0,0,,mods/StevesFactoryManager-1.3.13-GTNH.jar,Modernity-32x-S2X-v2.zip
+afsu,27,27,27,27,27,0,0,,mods/AFSU-1.3.2-GTNH.jar,AFSU-1.3.2-GTNH.jar
+magicbees,26,24,24,24,24,0,2,作物、植被或菌类 2,mods/magicbees-2.10.15-GTNH.jar,Modernity-32x-S2X-v2.zip | magicbees-2.10.15-GTNH.jar
+opensecurity,26,26,26,26,26,0,0,,mods/opensecurity-1.2.2-GTNH.jar,opensecurity-1.2.2-GTNH.jar
+sgcraft,26,26,26,26,26,0,0,,mods/SGCraft-1.4.16-GTNH.jar,Modernity-32x-S2X-v2.zip | SGCraft-1.4.16-GTNH.jar
+avaritia,25,24,24,24,24,0,1,作物、植被或菌类 1,mods/Avaritia-1.102.jar,Avaritia-1.102.jar | Modernity-32x-S2X-v2.zip
+forbidden,25,18,18,18,18,0,7,作物、植被或菌类 7,mods/Forbidden.Magic-0.9.21-GTNH.jar,Forbidden.Magic-0.9.21-GTNH.jar | Modernity-32x-S2X-v2.zip
+buildcraftcore,24,15,23,23,23,0,1,全透明占位图 1,mods/buildcraft-7.1.66.jar,buildcraft-7.1.66.jar
+tectech,23,23,23,23,23,0,0,,mods/gregtech-5.09.54.279.jar,Modernity-32x-S2X-v2.zip
+compactkineticgenerators,22,22,22,22,22,0,0,,mods/CompactKineticGenerators-1.7.10-1.0.jar,CompactKineticGenerators-1.7.10-1.0.jar
+galacticraftmoon,20,18,20,20,20,0,0,,mods/Galacticraft-3.4.41-GTNH.jar,Galacticraft-3.4.41-GTNH.jar | Modernity-32x-S2X-v2.zip
+cookingforblockheads,19,17,19,19,19,0,0,,mods/CookingForBlockheads-1.4.14-GTNH.jar,CookingForBlockheads-1.4.14-GTNH.jar
+floodlights,19,18,19,19,19,0,0,,mods/FloodLights-1.5.6.jar,FloodLights-1.5.6.jar | Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip
+lootgames,19,19,19,19,19,0,0,,mods/lootgames-2.2.15.jar,Modernity-32x-S2X-v2.zip | lootgames-2.2.15.jar
+buildcraftenergy,16,6,10,10,10,0,6,流体 6,mods/buildcraft-7.1.66.jar,buildcraft-7.1.66.jar
+gtnhlanth,16,16,16,16,16,0,0,,mods/gregtech-5.09.54.279.jar,Modernity-32x-S2X-v2.zip
+nhutilities,16,16,16,16,16,0,0,,mods/[S]NHUtilities-1.7.0.jar,Modernity-32x-S2X-v2.zip | [S]NHUtilities-1.7.0.jar
+structurelib,16,16,16,16,16,0,0,,mods/structurelib-1.4.47.jar,Modernity-32x-S2X-v2.zip
+advancedsolarpanel,15,15,15,15,15,0,0,,mods/AdvancedSolarPanel-1.7.10-3.5.1.jar,Modernity-32x-S2X-v2.zip
+kubatech,15,15,15,15,15,0,0,,mods/gregtech-5.09.54.279.jar,Modernity-32x-S2X-v2.zip | gregtech-5.09.54.279.jar
+okbackpack,15,3,15,15,15,0,0,,mods/okbackpack-26.12.13.0.jar,okbackpack-26.12.13.0.jar
+vendingmachine,15,15,15,15,15,0,0,,mods/vendingmachine-0.4.107.jar,Modernity-32x-S2X-v2.zip | vendingmachine-0.4.107.jar
+adventurebackpack,14,6,7,7,7,0,7,流体 7,mods/adventurebackpack-1.4.30-GTNH.jar,Modernity-32x-S2X-v2.zip | adventurebackpack-1.4.30-GTNH.jar
+buildcraftsilicon,14,6,14,14,14,0,0,,mods/buildcraft-7.1.66.jar,buildcraft-7.1.66.jar
+extrabees,14,13,14,14,14,0,0,,mods/binnie-mods-2.6.54.jar,Modernity-32x-S2X-v2.zip | binnie-mods-2.6.54.jar
+gcewing_projectblue,14,11,14,14,14,0,0,,mods/ProjectBlue-1.2.14-GTNH.jar,ProjectBlue-1.2.14-GTNH.jar
+genetics,14,10,10,10,10,0,4,物品、模板、特效或备用图 4,mods/binnie-mods-2.6.54.jar,binnie-mods-2.6.54.jar
+anextratouch,13,0,0,0,0,0,13,特效图层 13,mods/1anextratouch-0.0.12.jar,1anextratouch-0.0.12.jar
+enderzoo,13,13,13,13,13,0,0,,mods/EnderZoo-1.3.6.jar,EnderZoo-1.3.6.jar | Modernity-32x-S2X-v2.zip
+buildcraftrobotics,12,12,12,12,12,0,0,,mods/buildcraft-7.1.66.jar,buildcraft-7.1.66.jar
+gadomancy,12,4,11,11,11,0,1,全透明占位图 1,mods/gadomancy-1.5.20.jar,Modernity-32x-S2X-v2.zip | gadomancy-1.5.20.jar
+supersolarpanel,12,12,12,12,12,0,0,,mods/supersolarpanel-1.1.5.jar,Modernity-32x-S2X-v2.zip
+tinkersdefense,12,8,9,9,9,0,3,流体 3,mods/tinkersdefense-1.3.5.jar,Modernity-32x-S2X-v2.zip | tinkersdefense-1.3.5.jar
+littletiles,11,11,11,11,11,0,0,,mods/littletiles-1.6.67.jar,littletiles-1.6.67.jar
+appeu,10,10,10,10,10,0,0,,mods/appeu-1.0.3.jar,appeu-1.0.3.jar
+nyx,9,9,9,9,9,0,0,,mods/nyx-1.4.3.jar,nyx-1.4.3.jar
+buildcraftcompat,8,0,8,8,8,0,0,,mods/buildcraft-compat-7.1.22.jar,buildcraft-compat-7.1.22.jar
+seamlab,8,8,8,8,8,0,0,,mods/seamlab-1.0.jar,seamlab-1.0.jar
+taintedmagic,8,7,7,7,7,0,1,作物、植被或菌类 1,mods/Tainted-Magic-7.7.9-GTNH.jar,Tainted-Magic-7.7.9-GTNH.jar
+gtnhlib,7,4,5,7,7,2,0,,mods/gtnhlib-0.11.60.jar,gtnhlib-0.11.60.jar
+bettergrassandleaves,6,4,4,4,4,0,2,作物、植被或菌类 2,,Modernity-32x-S2X-v2.zip
+botanichorizons,6,6,6,6,6,0,0,,mods/BotanicHorizons-1.12.10-GTNH.jar,BotanicHorizons-1.12.10-GTNH.jar
+ggfab,6,6,6,6,6,0,0,,mods/gregtech-5.09.54.279.jar,Modernity-32x-S2X-v2.zip
+harvestthenether,6,6,6,6,6,0,0,,,Modernity-32x-S2X-v2.zip
+mcframes,6,5,6,6,6,0,0,,mods/ForgeRelocation-0.3.8.jar,ForgeRelocation-0.3.8.jar
+openprinter,6,6,6,6,6,0,0,,mods/openprinter-0.3.1-GTNH.jar,openprinter-0.3.1-GTNH.jar
+sleepingbag,6,2,6,6,6,0,0,,mods/sleepingbag-0.3.2.jar,sleepingbag-0.3.2.jar
+textech,6,6,6,6,6,0,0,,mods/1textech-v3.0.0-rc.3-beta1-local.jar,1textech-v3.0.0-rc.3-beta1-local.jar
+torcherino,6,0,6,6,6,0,0,,mods/Torcherino-3.7.jar,Torcherino-3.7.jar
+betterquesting,5,4,4,4,4,0,1,流体 1,mods/BetterQuesting-3.8.96-GTNH.jar,Modernity-32x-S2X-v2.zip
+disk_terminal,5,5,5,5,5,0,0,,,Modernity-32x-S2X-v2.zip
+stevesaddons,5,5,5,5,5,0,0,,mods/StevesAddons-0.15.5.jar,Modernity-32x-S2X-v2.zip
+gtrh,4,4,4,4,4,0,0,,mods/gtrh-0.2.6.3.jar,gtrh-0.2.6.3.jar
+thinktech,4,4,4,4,4,0,0,,mods/thinktech-0.3.6.jar,thinktech-0.3.6.jar
+wrcbe_logic,4,4,4,4,4,0,0,,mods/WR-CBE-1.7.13.jar,WR-CBE-1.7.13.jar
+angelica,3,3,3,3,3,0,0,,mods/angelica-2.2.53.jar,angelica-2.2.53.jar
+avaritiaddons,3,3,3,3,3,0,0,,mods/Avaritiaddons-1.9.7-GTNH.jar,Modernity-32x-S2X-v2.zip
+matter-manipulator,3,3,3,3,3,0,0,,mods/matter-manipulator-0.1.79-GTNH.jar,Modernity-32x-S2X-v2.zip | Modernity32x-Restore-v1.zip
+okcore,3,0,0,0,0,0,3,流体 2 / 全透明占位图 1,mods/okcore-26.12.13.0.jar,okcore-26.12.13.0.jar
+openglasses,3,3,3,3,3,0,0,,mods/OpenGlasses-1.6.9-GTNH.jar,OpenGlasses-1.6.9-GTNH.jar
+architecturecraft,2,2,2,2,2,0,0,,mods/ArchitectureCraft-1.12.19.jar,Modernity-32x-S2X-v2.zip
+takotech,2,2,2,2,2,0,0,,mods/1TakoTech-0.3.4.jar,1TakoTech-0.3.4.jar
+thaumicmachina,2,1,1,1,1,0,1,作物、植被或菌类 1,mods/ThaumicMachina-0.2.7-GTNH.jar,ThaumicMachina-0.2.7-GTNH.jar
+timecrystal,2,2,2,2,2,0,0,,mods/timecrystal-v1.1.0.jar,timecrystal-v1.1.0.jar
+alchgrate,1,1,1,1,1,0,0,,mods/alchgrate-1.3.3-GTNH.jar,alchgrate-1.3.3-GTNH.jar
+amazingtrophies,1,0,1,1,1,0,0,,mods/amazingtrophies-1.4.11.jar,amazingtrophies-1.4.11.jar
+bibliocraft,1,1,1,1,1,0,0,,mods/BiblioCraft[v1.11.7][MC1.7.10].jar,BiblioCraft[v1.11.7][MC1.7.10].jar
+binniecore,1,1,1,1,1,0,0,,mods/binnie-mods-2.6.54.jar,binnie-mods-2.6.54.jar
+gravisuite,1,1,1,1,1,0,0,,mods/GraviSuite-1.7.10-2.0.3.jar,GraviSuite-1.7.10-2.0.3.jar
+guidenh,1,1,1,1,1,0,0,,mods/guidenh-1.3.61.jar,guidenh-1.3.61.jar
+hyperdimensionaltech,1,0,0,0,0,0,1,全透明占位图 1,mods/1hyperdimensionaltech-e78b239-main+e78b2398c0-dirty-htfix.jar,1hyperdimensionaltech-e78b239-main+e78b2398c0-dirty-htfix.jar
+malisiscore,1,1,1,1,1,0,0,,mods/malisisdoors-1.19.13-GTNH.jar,malisisdoors-1.19.13-GTNH.jar
+neenergistics,1,1,1,1,1,0,0,,mods/NotEnoughEnergistics-1.8.0.jar,Modernity-32x-S2X-v2.zip
+serverutilities,1,0,0,0,0,0,1,全透明占位图 1,mods/ServerUtilities-2.5.12.jar,ServerUtilities-2.5.12.jar
+translocator,1,0,1,1,1,0,0,,mods/Translocator-1.4.5.jar,Translocator-1.4.5.jar
+warptheory,1,0,0,0,0,0,1,全透明占位图 1,mods/WarpTheory-1.5.11-GTNH.jar,WarpTheory-1.5.11-GTNH.jar

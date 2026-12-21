@@ -33,8 +33,11 @@ def inventory(root, full):
     client = root/(root.name + '.jar')
     if not client.exists():
         raise FileNotFoundError(client)
-    jars = sorted(p for d in (root/'mods', root/'mods'/'1.7.10')
-                  for p in d.glob('*') if p.suffix.lower() in ('.jar', '.zip'))
+    active_jars = {p.resolve() for d in (root/'mods', root/'mods'/'1.7.10')
+                   for p in d.glob('*') if p.is_file() and p.suffix.lower() in ('.jar', '.zip')}
+    jars = sorted((p for p in (root/'mods').rglob('*')
+                   if p.is_file() and p.suffix.lower() in ('.jar', '.zip')),
+                  key=lambda p: p.as_posix().casefold())
     files = {}
     origin = set()
     vanilla = index(client)
@@ -64,7 +67,8 @@ def inventory(root, full):
     # Only companion names with an exact base qualify. Do not fold case.
     native_maps = {k for k in files if k.endswith(SUFFIX) and k[:-6]+'.png' in files}
     bases = sorted(files.keys() - native_maps - old - release)
-    facts = dict(active=active, unavailable=absent, mods=len(jars), client=client.name,
+    facts = dict(active=active, unavailable=absent, mods=len(active_jars),
+                 auxiliary_archives=len(set(p.resolve() for p in jars)-active_jars), client=client.name,
                  full=full.name, same_full_paths=old == release,
                  full_comparison_scope='exact block-directory companion paths',
                  vanilla_pngs=len(vanilla), jar_block_pngs=len(origin))

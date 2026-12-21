@@ -11,8 +11,36 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - **PATCH** — fixes to existing sprites (holes, wrong masks)
 
 The modules are versioned independently so an issue report can be matched to the
-exact pack that produced it. `Emissive` ships as `2.1.0` while the others are
-`1.0.0`.
+exact pack that produced it.
+
+## [2.2.0] — 2026-12-21
+
+Built for GTNH 2.9.3-official. The [compatibility report](docs/compatibility-2.2.0.md)
+covers all 305 mod archives and two nested support archives. The simulated
+client stack pairs 34,523 of 38,712 block texture paths (89.18%). That is
+5,075 more than Full 2.1.0 and 9,413 more than the installed Full 1.0.0.
+
+### Changed
+
+- Full includes 62,343 maps. It adds 7,452 paths over Full 2.1.0 and removes
+  four obsolete GTSteamReborn sprite pairs without bases in this client.
+  It retains all Full 1.0.0 paths and adds 14,860 layers over that release.
+- Filled empty smoothness and reflectance on 81 GT++ and 5 TecTech surfaces
+  while preserving blue and alpha. Retained the 2.1.0 vanilla materials.
+- Added coverage for GregTech casing and material overlays, GT Simple Wireless
+  Network matrix states, Chisel, Structura, ProjectRed, signs and road markings.
+- Generated 16 correctly sized layers for eight SeamLab panels with oversized
+  native companions. Reviewed animated faces keep their original colour frames.
+- Published archive and namespace lists, unresolved paths and a JSON summary.
+- Clarified modular order from highest priority to lowest as Emissive 3.2.0,
+  Metals 2.2.0 and Normals 2.2.0.
+
+### Validation
+
+- All 19 offline tests passed. Archive integrity, module precedence, legacy
+  retention and paired-image dimensions passed. No effective pairs were lost.
+- The configured Structura 128× pack was unavailable. The scan covers local
+  files only. Actual rendering has not been tested in-game.
 
 ## [2.1.0] — 2026-12-21
 
