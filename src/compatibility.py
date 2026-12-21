@@ -8,7 +8,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from audit_coverage import category, index, inventory, profile, read_bases, write_csv
-from build_v2 import PREFIX, filename
+from build_v2 import PREFIX, VERSIONS, filename
 from fill_maps import FLUID, NON_BLOCK, PLANT, png_size
 
 
@@ -42,11 +42,9 @@ def paired(bases, layers):
 
 
 def dimension_conflicts(root, files, shapes, pairs, full, release):
-    """Resolve selected packs above Full, then fall back to client/mod files."""
+    """Resolve Full at the top of the pack list, then use other sources."""
     layers = {key[:-4]+s for key in pairs for s in SUFFIX}
-    from_full = {key for key in layers & release
-                 if key not in files or not files[key].is_relative_to(root/'resourcepacks')
-                 or files[key].name.startswith(PREFIX)}
+    from_full = layers & release
     sizes = {key: png_size(raw) for key, raw in read_bases(files, layers-from_full)}
     with ZipFile(full) as archive:
         for key in from_full:
@@ -54,10 +52,6 @@ def dimension_conflicts(root, files, shapes, pairs, full, release):
                 sizes[key] = png_size(stream.read(24))
     errors = []
     for key in sorted(pairs):
-        if '/mcpatcher/ctm/coils/' in key:
-            # CoilHD is a deliberate legacy fallback. Its 16 px companions
-            # remain byte-identical while the optional albedo is 64 px.
-            continue
         _, w, h = shapes[key]
         normal, surface = (sizes[key[:-4]+suffix] for suffix in SUFFIX)
         if normal != surface or (normal != (w, h) and not (h > w and normal == (w, w))):
@@ -207,8 +201,11 @@ def audit(root, full, dest, baseline):
                          ('full_alone', standalone), ('release_stack', effective)]:
         summary[title] = {'pairs': len(group), 'percent': round(100*len(group)/len(paths), 2)}
     dest.mkdir(parents=True, exist_ok=True)
-    columns = ['底图PNG路径数', '原客户端栈配对', 'Full 2.1.0组合配对', 'Full 2.2.1单包配对',
-               'Full 2.2.1组合配对', '较2.1.0新增配对', '未配齐路径数', '剩余路径核查说明']
+    with ZipFile(baseline) as archive:
+        before_version = json.loads(archive.read('pbr-build.json'))['version']
+    version = VERSIONS['Full']
+    columns = ['底图PNG路径数', '当前客户端组合配对', f'Full {before_version}组合配对', f'Full {version}单包配对',
+               f'Full {version}组合配对', f'较{before_version}新增配对', '未配齐路径数', '剩余路径核查说明']
     write_csv(dest/'compatibility-mods.csv',
               ['客户端归档', 'Mod ID 与名称或归档名', '资源域', *columns, '判定'], archive_rows)
     write_csv(dest/'compatibility-namespaces.csv',

@@ -8,6 +8,9 @@ import numpy as np
 from PIL import Image
 
 from fill_maps import candidates, eligible, generated, normals, oversized_seamlab, source_pixels
+from fill_maps import CONTROLLERS, coil_layers, connected_sprites, controller_layers
+from build_emt import EMT_FRONT, running_face
+from qa_v2 import check_states
 from compatibility import paired, reason
 import pnglib
 
@@ -26,6 +29,37 @@ class LocalImages:
 
 
 class CoverageTests(TestCase):
+    def test_active_state_sources_and_width(self):
+        base = 'assets/test/textures/blocks/machine'
+        idle, active = base+'_GLOW.png', base+'_ACTIVE_GLOW.png'
+        sprites = LocalImages({idle: Path('mod.jar'), active: Path('mod.jar')})
+        tex = {idle: png(np.zeros((32, 32, 4), np.uint8)),
+               active: png(np.zeros((128, 32, 4), np.uint8))}
+        sprites.read = tex.get
+        stats = check_states(sprites, {})
+        self.assertEqual((stats['state_pairs'], stats['state_pairs_with_both_maps']), (1, 0))
+        sprites.sources[active] = Path('overlay.zip')
+        with self.assertRaisesRegex(AssertionError, 'Mixed state sources'):
+            check_states(sprites, {})
+        sprites.sources[active] = Path('mod.jar')
+        tex[active] = png(np.zeros((128, 16, 4), np.uint8))
+        with self.assertRaises(AssertionError):
+            check_states(sprites, {})
+
+    def test_macerator_uses_shared_relief_and_rejects_unknown_albedo(self):
+        data = png(np.full((32, 32, 4), 255, np.uint8))
+        stems = [EMT_FRONT, EMT_FRONT+'active']
+        stack = LocalImages({stem+'.png': data for stem in stems})
+        outputs = []
+        for stem in stems:
+            layers = {'Normals': {}}
+            self.assertTrue(controller_layers(stem, stack, layers, Counter()))
+            outputs.append(layers['Normals'])
+        self.assertEqual(outputs[0], outputs[1])
+        self.assertEqual(set(outputs[0]), {'_n.png', '_s.png'})
+        with self.assertRaises(ValueError):
+            running_face(data)
+
     def test_selection(self):
         for ns, name in [('chisel', 'line-marking/yellow-center'), ('ae2fc', 'fluid_interface'),
                          ('gtswn', 'matrix/fluid/center'), ('stevescarts', 'liquid_manager_top'),
@@ -151,6 +185,74 @@ class CoverageTests(TestCase):
         normal = normals('miscutils', 'tileentities/machine_casing_centrifuge_ctm', lum, alpha)
         self.assertTrue(np.all(normal[:16, :16, :2] == 128))
         self.assertTrue(np.all(normal[16:, 16:, :2] == 128))
+
+    def test_rebuild_only_linked_static_ctm_and_keep_surface(self):
+        stem = 'assets/goodgenerator/textures/blocks/rawCylinder'
+        sheet = np.full((32, 32, 4), 255, dtype='uint8')
+        sheet[:16, :16, :3] = 0
+        stack = LocalImages({stem+'.png': png(sheet[:16, :16]), stem+'_ctm.png': png(sheet),
+                             stem+'.png.mcmeta': b'{"myctmlib":{"connection":"GoodGenerator:rawCylinder_ctm"}}'})
+        stack.connected = connected_sprites(stack)
+        self.assertEqual(stack.connected, {stem, stem+'_ctm'})
+        for key in stack.connected:
+            prior = dict.fromkeys(('_n.png', '_s.png'), stack.read(key+'.png'))
+            generated_maps = generated(key, stack, prior, Counter())
+            self.assertEqual(set(generated_maps), {'_n.png'})
+            with Image.open(BytesIO(generated_maps['_n.png'])) as im:
+                self.assertTrue(np.all(np.asarray(im)[:, :, :2] == 128))
+        stack.sources[stem+'.png.mcmeta'] = b'{"myctmlib":{"connection":"GoodGenerator:rawcylinder_ctm"}}'
+        stack.connected = connected_sprites(stack)
+        self.assertFalse(stack.connected)
+        self.assertFalse(generated(stem+'_ctm', stack, prior, Counter()))
+        stack.sources[stem+'.png'] = png(sheet[:, :16])
+        stack.sources[stem+'.png.mcmeta'] = b'{"myctmlib":{"connection":"GoodGenerator:rawCylinder_ctm"}}'
+        self.assertFalse(connected_sprites(stack))
+
+    def test_controller_relief_and_light_masks(self):
+        idle = CONTROLLERS+'industrialThermalCentrifuge'
+        base = np.full((32, 32, 4), 255, dtype='uint8')
+        lit = np.tile(base, (4, 1, 1))
+        lit[::32, 1, :3] = (0, 240, 0)
+        mask = np.zeros_like(lit)
+        mask[::32, 1] = 255
+        stack = LocalImages({idle+'.png': png(base), idle+'Active.png': png(lit),
+                             idle+'Glow.png': png(np.zeros_like(base)), idle+'ActiveGlow.png': png(mask)})
+        for key in (idle+'Active', idle+'ActiveGlow'):
+            stack.sources[key+'.png.mcmeta'] = b'{"animation":{"frametime":2}}'
+        def make(key):
+            layers = {'Normals': {'_n.png': png(base), '_s.png': png(base)},
+                      'Emissive': {'_s.png': png(base)}}
+            self.assertTrue(controller_layers(key, stack, layers, Counter()))
+            with Image.open(BytesIO(layers['Emissive']['_s.png'])) as im:
+                return layers['Normals'], np.asarray(im)
+        left, off = make(idle)
+        right, on = make(idle+'Active')
+        self.assertEqual(left, right)
+        np.testing.assert_array_equal(off[:, :, :3], on[:, :, :3])
+        self.assertFalse(off[:, :, 3].any())
+        np.testing.assert_array_equal(on[:, :, 3] > 0, mask[:32, :, 3] > 0)
+        self.assertFalse(make(idle+'Glow')[1].any())
+        mask[32, 2] = 255
+        stack.sources[idle+'ActiveGlow.png'] = png(mask)
+        self.assertFalse(controller_layers(idle+'Active', stack, {}, Counter()))
+
+    def test_coil_hd_frames_and_unavailable_fallback(self):
+        stem = 'assets/gregtech/mcpatcher/ctm/coils/test/0'
+        tile = png(np.full((16, 16, 4), (25, 255, 0, 0), dtype='uint8'))
+        layer = {'Normals': {'_s.png': tile, '_n.png': tile}}
+        stack = LocalImages({})
+        coil_layers(stem, stack, layer, Counter())
+        self.assertEqual(layer['Normals']['_n.png'], tile)
+        strip = np.full((128, 64, 4), 255, dtype='uint8')
+        stack.sources.update({stem+'.png': png(strip), stem+'.png.mcmeta': b'{"animation":{}}'})
+        coil_layers(stem, stack, layer, Counter())
+        for raw in layer['Normals'].values():
+            with Image.open(BytesIO(raw)) as im:
+                self.assertEqual(im.size, (64, 64))
+        strip[65, 1, 3] = 0
+        stack.sources[stem+'.png'] = png(strip)
+        with self.assertRaises(ValueError):
+            coil_layers(stem, stack, layer, Counter())
 
     def test_preserve_masks_and_native_map(self):
         stem = 'assets/chisel/textures/blocks/sheetmetal/plating'

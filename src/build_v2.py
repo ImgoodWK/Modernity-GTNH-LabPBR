@@ -13,16 +13,21 @@ from pathlib import Path
 from build_emissive import INV, ALBEDO_PACKS
 from finishes import SHELL, dielectric, surfaces, soften
 from lighting import LASER, relight
-from fill_maps import candidates, generated
+from fill_maps import candidates, generated, connected_sprites, coil_layers, controller_layers
 import pnglib
 import vanilla
 
 PREFIX = 'Modernity-GTNH-LabPBR-'
 AUTHOR = 'Imgood'
-VERSIONS = {'Normals': '2.2.1', 'Metals': '2.2.1', 'Emissive': '3.2.1', 'Full': '2.2.1'}
+VERSIONS = {'Normals': '2.2.2', 'Metals': '2.2.2', 'Emissive': '3.2.2', 'Full': '2.2.2'}
 ART = Path(__file__).resolve().parents[1] / 'assets'
-INPUTS = {'Normals': '2.2.0', 'Metals': '2.2.0', 'Emissive': '3.2.0'}
+INPUTS = {'Normals': '1.0.0', 'Metals': '1.0.0', 'Emissive': '2.1.0'}
 SFX = ('_s.png', '_n.png')
+
+
+def input_dir(root):
+    """Only the historical modules and Full 1.0.0 may come from another folder."""
+    return Path(os.environ.get('LABPBR_INPUT_DIR') or root / 'resourcepacks')
 
 
 def filename(label):
@@ -54,6 +59,7 @@ class Stack:
     """Read local packs in order with lazy jar lookup for missing albedos."""
     def __init__(self, root, context):
         self.sources = {}
+        self.native = {}
         self.context = context
         self.jars = {}
         rp = root / 'resourcepacks'
@@ -79,9 +85,13 @@ class Stack:
                 for key in z.namelist():
                     if '/textures/blocks/' in key and key.endswith(('.png', '.mcmeta')):
                         self.sources.setdefault(key, path)
+                        self.native.setdefault(key, path)
+        self.connected = connected_sprites(self)
 
     def read(self, key):
-        src = self.sources.get(key)
+        return self.read_from(self.sources.get(key), key)
+
+    def read_from(self, src, key):
         if src is None:
             return None
         if isinstance(src, Path):
@@ -233,7 +243,7 @@ def build(root, dest):
     with ExitStack() as context:
         def archive(path, mode='r'):
             return context.enter_context(zipfile.ZipFile(path, mode))
-        rp = root / 'resourcepacks'
+        rp = input_dir(root)
         sources = {k: archive(rp / (PREFIX+k+'-'+v+'.zip')) for k, v in INPUTS.items()}
         stack = Stack(root, context)
         with zipfile.ZipFile(root/(root.name+'.jar')) as client:
@@ -251,9 +261,7 @@ def build(root, dest):
             spec = stem + '_s.png'
             metal = spec in sources['Metals'].NameToInfo
             lit = spec in sources['Emissive'].NameToInfo
-            # Optional CoilHD supplies its own albedo and both PBR layers.
-            # Preserve the original lower-priority fallback in both MCPatcher
-            # locations, including sheets that have no base in the build stack.
+            # CoilHD provides colour and metadata at two MCPatcher locations.
             coil_fallback = '/mcpatcher/ctm/coils/' in stem
             layers = {}
             for k, z in sources.items():
@@ -263,6 +271,7 @@ def build(root, dest):
                         static_maps(maps, stem, sources['Normals'], stack, counts)
                     layers[k] = maps
             if coil_fallback:
+                coil_layers(stem, stack, layers, counts)
                 fallback = {}
                 for label, layer in layers.items():
                     for suffix, data in layer.items():
@@ -270,7 +279,6 @@ def build(root, dest):
                     fallback.update(layer)
                 for suffix, data in fallback.items():
                     put(outputs['Full'], stem+suffix, data)
-                counts['preserved_coil_fallbacks'] += len(fallback)
                 continue
             align(stem, layers, stack, counts)
             merged = {s: data for layer in layers.values() for s, data in layer.items()}
@@ -307,6 +315,8 @@ def build(root, dest):
                             layers['Metals']['_s.png'] = pnglib.encode(w, h, buf)
                 else:
                     layers['Metals' if metal else 'Normals']['_s.png'] = merged['_s.png']
+            if controller_layers(stem, stack, layers, counts):
+                merged = {s: data for layer in layers.values() for s, data in layer.items()}
             if stem in vanilla_stems:
                 refined = vanilla.refine(stem, layers, stack.read(stem+'.png'), counts)
                 if refined:

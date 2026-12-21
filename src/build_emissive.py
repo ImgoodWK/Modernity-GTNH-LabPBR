@@ -45,12 +45,15 @@ RP = os.path.join(ROOT, 'resourcepacks')
 OUT = os.path.join(ROOT, 'build', 'Emissive.zip')
 
 # Albedo sources, lowest priority first — later entries win.
+EMT_PATCH = 'EMT-S2X-Controller-Fix-1.0.zip'
 ALBEDO_PACKS = [
     '1UU-Tex-2.9x',
     'Modernity-2.9.x-2026-10-26.zip',
     'Modernity-GTNH-Dark-UI-2026-11-02.zip',
     'AE2-Dark-Mode.v.1.24.zip',
     'Modernity-32x-S2X-v2.zip',
+    'ProceduralNormals-CoilHD-64x-v1.zip',
+    EMT_PATCH,  # optional, made locally with build_emt.py
 ]
 METALFIX = os.path.join(ROOT, 'build', 'Metals.zip')
 PAIRED = os.path.join(ROOT, 'build', 'Normals.zip')

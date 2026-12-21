@@ -328,6 +328,155 @@ def png_size(raw):
     return struct.unpack_from('>II', raw, 16)
 
 
+def connected_sprites(stack):
+    """Find compact MyCTMLib sheets with an explicit link and 2:1 scale."""
+    result = set()
+    for path in stack.sources:
+        if '/textures/blocks/' not in path or not path.endswith('.png.mcmeta'):
+            continue
+        stem = path[:-11]
+        if stem.startswith('assets/minecraft/') or stem+'_ctm.png' not in stack.sources:
+            continue
+        try:
+            connection = json.loads(stack.read(path))['myctmlib']['connection']
+        except (ValueError, KeyError, TypeError):
+            continue
+        ns, name = stem[7:].split('/textures/blocks/', 1)
+        if not isinstance(connection, str):
+            continue
+        domain, _, sprite = connection.partition(':')
+        if domain.lower() != ns or sprite != name+'_ctm':
+            continue
+        base = stack.read(stem+'.png')
+        if not base:
+            continue
+        w, h = png_size(base)
+        if w == h and png_size(stack.read(stem+'_ctm.png')) == (2*w, 2*w):
+            result.update((stem, stem+'_ctm'))
+    return result
+
+
+def frames(stack, stem, width):
+    """Read complete square frames only. Reject unknown layouts."""
+    raw = stack.read(stem+'.png')
+    if not raw:
+        return None
+    w, h = png_size(raw)
+    if w != width or h % w or h > 128*w:
+        return None
+    if h > w:
+        try:
+            meta = stack.read(stem+'.png.mcmeta')
+            anim = json.loads(re.sub(rb',\s*([}\]])', rb'\1', meta))['animation']
+            if anim.get('width', w) != w or anim.get('height', w) != w:
+                return None
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return None
+    with Image.open(BytesIO(raw)) as im:
+        return np.asarray(im.convert('RGBA')).reshape(-1, w, w, 4)
+
+
+def surface_normal(pixels, strength):
+    r, g, b, alpha = pixels.astype(np.float32).transpose(2, 0, 1)
+    return normal_pixels((54*r + 183*g + 19*b) / 256, alpha, strength)
+
+
+def coil_layers(stem, stack, layers, counts):
+    """Use the median 64px surface while the original coil colours animate."""
+    if stem+'.png' not in stack.sources:
+        counts['preserved_coil_fallbacks'] += len(set().union(*layers.values()))
+        return
+    strip = frames(stack, stem, 64)
+    if strip is None or np.any(strip[:, :, :, 3] != strip[0, :, :, 3]):
+        raise ValueError('Unsupported CoilHD layout or changing silhouette: '+stem)
+    n = surface_normal(np.median(strip, axis=0), .34)
+    for layer in layers.values():
+        if '_n.png' in layer:
+            layer['_n.png'] = pnglib.encode(64, 64, n.tobytes())
+        if '_s.png' in layer:
+            with Image.open(BytesIO(layer['_s.png'])) as im:
+                spec = im.convert('RGBA')
+                tile = spec.crop((0, 0, im.width, im.width)).resize((64, 64), Image.Resampling.NEAREST)
+                layer['_s.png'] = pnglib.encode(64, 64, tile.tobytes())
+    counts['coil_hd_sprites'] += 1
+
+
+CONTROLLERS = 'assets/miscutils/textures/blocks/iconsets/controllerFaces/'
+EMT_FRONT = 'assets/emt/textures/blocks/machines/etherealmaceratorfront'
+
+
+def macerator_layers(layers):
+    """Both EMT designs have a recessed screen and a lower intake in common."""
+    height = np.full((32, 32), 130, dtype=np.float32)
+    height[2:30, 2:30] = 170
+    height[4:12, 6:26] = 108
+    height[18:28, 6:26] = 78
+    normal = normal_pixels(height, np.full_like(height, 255), .24)
+    spec = np.full((32, 32, 4), (99, 12, 0, 0), dtype=np.uint8)
+    spec[4:12, 6:26, :2] = (147, 10)
+    spec[18:28, 6:26, :2] = (65, 10)
+    layers['Normals']['_n.png'] = pnglib.encode(32, 32, normal.tobytes())
+    layers['Normals']['_s.png'] = pnglib.encode(32, 32, spec.tobytes())
+
+
+def controller_layers(stem, stack, layers, counts):
+    """Match controller lights to S2X and share relief on matching faces."""
+    if stem in (EMT_FRONT, EMT_FRONT+'active'):
+        if not all((raw := stack.read(face+'.png')) and png_size(raw) == (32, 32)
+                   for face in (EMT_FRONT, EMT_FRONT+'active')):
+            return False
+        macerator_layers(layers)
+        counts['emt_shared_faces'] += 1
+        return True
+    if not stem.startswith(CONTROLLERS):
+        return False
+    face = stem.removesuffix('Glow')
+    active = face.endswith('Active')
+    idle = face.removesuffix('Active')
+    pixels = frames(stack, stem, 32)
+    if pixels is None:
+        return False
+    if stem.endswith('Glow'):
+        if 'Emissive' not in layers:
+            return False
+        # A glow overlay is itself alpha-tested on each frame. Include all
+        # lamp positions and clear the legacy mask on blank standby sprites.
+        lamps = pixels[:, :, :, 3].max(axis=0) >= 32
+        spec = np.zeros((32, 32, 4), dtype=np.uint8)
+        spec[lamps, 3] = 235
+        layers['Emissive']['_s.png'] = pnglib.encode(32, 32, spec.tobytes())
+        counts['controller_glow_masks' if lamps.any() else 'controller_blank_glows'] += 1
+        return True
+    base = frames(stack, idle, 32)
+    running = frames(stack, idle+'Active', 32)
+    glow = frames(stack, idle+'ActiveGlow', 32)
+    # Only share a static surface on four-frame panels with an identical
+    # silhouette and fixed lamp locations. Animated displays keep their maps.
+    if (base is None or running is None or glow is None
+            or (len(base), len(running), len(glow)) != (1, 4, 4)
+            or np.any(running[:, :, :, 3] != base[0, :, :, 3])
+            or np.any(glow[:, :, :, 3] != glow[0, :, :, 3])):
+        return False
+    visible = base[0, :, :, 3] >= 32
+    lamps = (glow[0, :, :, 3] >= 32) & visible
+    if not lamps.any():
+        return False
+    normal = surface_normal(base[0], .30)
+    spec = np.zeros_like(base[0])
+    spec[visible, :2] = (95, 12)
+    spec[lamps, :2] = (140, 10)
+    layers['Normals']['_n.png'] = pnglib.encode(32, 32, normal.tobytes())
+    for layer in layers.values():
+        if '_s.png' in layer:
+            layer['_s.png'] = pnglib.encode(32, 32, spec.tobytes())
+    if active:
+        # GTNL renders the main face directly, without a separate Glow pass.
+        spec[lamps, 3] = 218
+        layers.setdefault('Emissive', {})['_s.png'] = pnglib.encode(32, 32, spec.tobytes())
+        counts['controller_shared_surfaces'] += 1
+    return True
+
+
 def normal_pixels(luma, alpha, strength):
     """Alpha-weighted 3x3 filter. Transparent RGB must never tint a bevel."""
     def box(a):
@@ -349,7 +498,7 @@ def normal_pixels(luma, alpha, strength):
     return result
 
 
-def normals(ns, name, lum, alpha):
+def normals(ns, name, lum, alpha, connected=False):
     h, w = lum.shape
     strength = .19 if 'glass' in name else .42
     if marking(ns, name):
@@ -357,7 +506,7 @@ def normals(ns, name, lum, alpha):
     if ns == 'railcraft' and (name.endswith('.gauge') or name in ('glass', 'tracks/track.locking')):
         step = min(w, h)
     elif ((ns == 'chisel' and name.endswith('-ctm') or ns == 'seamlab' and name.endswith('_ctm')
-           or ns in ('gregtech', 'miscutils', 'tectech') and name.endswith('_ctm'))
+           or (connected or ns in ('gregtech', 'miscutils', 'tectech')) and name.endswith('_ctm'))
           and w == h and w % 2 == 0):
         step = w // 2
     else:
@@ -391,8 +540,10 @@ def generated(stem, stack, existing, counts):
     ns = stem.split('/')[1]
     name = stem.split('/textures/blocks/')[-1].lower()
     missing = {s for s in SUFFIXES if s not in existing and stem+s not in stack.sources}
-    force_ctm_normal = (ns in ('gregtech', 'miscutils', 'tectech')
-                        and name.endswith('_ctm') and '_n.png' in existing)
+    connected = stem in getattr(stack, 'connected', ())
+    force_ctm_normal = ('_n.png' in existing and (connected or
+                        ns in ('gregtech', 'miscutils', 'tectech') and name.endswith('_ctm')
+                        and stable_sprite(ns, name)))
     if force_ctm_normal:
         missing.add('_n.png')
     # Generate fresh maps from the panel base only. Never alter the client jar.
@@ -420,6 +571,13 @@ def generated(stem, stack, existing, counts):
     if not raw:
         return {}
     pixels = source_pixels(ns, name, raw, stack.read(base+'.mcmeta'), existing)
+    # S2X blanks the UV lamp. Its original, same-size mod sprite is also
+    # the source for the existing emissive mask and the legacy normal.
+    if (ns == 'floodlights' and name == 'tileuvlight' and pixels is not None
+            and not pixels[:, :, 3].any() and missing == {'_n.png'} and '_s.png' in existing):
+        native = stack.read_from(stack.native.get(base), base)
+        if native and png_size(native) == png_size(raw) == (32, 32):
+            pixels = source_pixels(ns, name, native, None, existing)
     if pixels is None or pixels[:, :, 3].max() < 12:
         return {}
     h, w = pixels.shape[:2]
@@ -435,7 +593,7 @@ def generated(stem, stack, existing, counts):
     lum = (54*r + 183*g + 19*b) / 256
     out = {}
     if '_n.png' in missing:
-        out['_n.png'] = pnglib.encode(w, h, normals(ns, name, lum, a).tobytes())
+        out['_n.png'] = pnglib.encode(w, h, normals(ns, name, lum, a, connected).tobytes())
     if '_s.png' in missing or prior is not None:
         spec = specular(ns, name, pixels, lum, a)
         if prior is not None:
@@ -446,7 +604,7 @@ def generated(stem, stack, existing, counts):
         if undersized_base:
             counts['seamlab_size_repairs'] += 1
         if force_ctm_normal:
-            counts['ctm_normals_repaired'] += 1
+            counts['ctm_normals_repaired' if name.endswith('_ctm') else 'ctm_bases_repaired'] += 1
         counts['generated_' + ns + '_maps'] += len(missing)
         counts['generated_maps'] += len(missing)
         if png_size(raw) != (w, h):

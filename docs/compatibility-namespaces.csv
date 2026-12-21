@@ -1,4 +1,4 @@
-﻿资源域,底图PNG路径数,原客户端栈配对,Full 2.1.0组合配对,Full 2.2.1单包配对,Full 2.2.1组合配对,较2.1.0新增配对,未配齐路径数,剩余路径核查说明,包含该资源域的模组归档,生效底图来源
+﻿资源域,底图PNG路径数,当前客户端组合配对,Full 2.1.0组合配对,Full 2.2.2单包配对,Full 2.2.2组合配对,较2.1.0新增配对,未配齐路径数,剩余路径核查说明,包含该资源域的模组归档,生效底图来源
 structura,6858,6268,2675,896,6268,3593,590,全透明占位图 445 / 轮廓变化的连接纹理 114 / 楼梯和斜面图标 16 / 空标记模板 15,mods/structura-0.94.0-dev.jar,structura-0.94.0-dev.jar
 gregtech,5808,5531,5511,5531,5531,20,277,流体 262 / 全透明占位图 15,mods/Computronics-1.9.13-GTNH.jar | mods/GTNewHorizonsCoreMod-2.9.108.jar | mods/TwistSpaceTechnology-0.8.6.jar | mods/gregtech-5.09.54.279.jar | mods/hydroenergy-1.4.26.jar | mods/sciencenotleisure-0.2.8.jar,Modernity-32x-S2X-v2.zip | ProceduralNormals-CoilHD-64x-v1.zip | TwistSpaceTechnology-0.8.6.jar | gregtech-5.09.54.279.jar
 chisel,4045,4027,3617,4027,4027,410,18,粒子 11 / 全透明占位图 4 / 流体 3,mods/1hyperdimensionaltech-e78b239-main+e78b2398c0-dirty-htfix.jar | mods/chisel-2.17.39-GTNH.jar,1hyperdimensionaltech-e78b239-main+e78b2398c0-dirty-htfix.jar | Modernity-32x-S2X-v2.zip | chisel-2.17.39-GTNH.jar
@@ -63,7 +63,7 @@ ae2stuff,81,81,81,81,81,0,0,,,Modernity-32x-S2X-v2.zip
 carpentersblocks,81,78,78,78,78,0,3,物品、模板、特效或备用图 2 / 全透明占位图 1,mods/CarpentersBlocks-3.7.3-GTNH.jar,CarpentersBlocks-3.7.3-GTNH.jar | Modernity-32x-S2X-v2.zip
 draconicevolution,80,79,79,79,79,0,1,全透明占位图 1,mods/Draconic-Evolution-1.5.38-GTNH.jar,Draconic-Evolution-1.5.38-GTNH.jar | Modernity-32x-S2X-v2.zip
 amunra,77,72,72,72,72,0,5,作物、植被或菌类 5,mods/AmunRa-GC-0.8.15.jar,AmunRa-GC-0.8.15.jar | Modernity-32x-S2X-v2.zip
-emt,74,71,71,71,71,0,3,物品、模板、特效或备用图 2 / 全透明占位图 1,mods/EMT-1.7.27.jar,EMT-1.7.27.jar | Modernity-32x-S2X-v2.zip
+emt,74,71,71,71,71,0,3,物品、模板、特效或备用图 2 / 全透明占位图 1,mods/EMT-1.7.27.jar,EMT-1.7.27.jar | EMT-S2X-Controller-Fix-1.0.zip | Modernity-32x-S2X-v2.zip
 ae2thing,73,73,62,73,73,11,0,,mods/ae2thing-1.4.9.jar,Modernity-32x-S2X-v2.zip | ae2thing-1.4.9.jar
 wtct,66,66,66,66,66,0,0,,mods/wtct-1.0.63-rc1.jar,wtct-1.0.63-rc1.jar
 thaumicboots,64,56,56,56,56,0,8,物品、模板、特效或备用图 8,mods/thaumicboots-1.5.13.jar,thaumicboots-1.5.13.jar

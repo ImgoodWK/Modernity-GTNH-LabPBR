@@ -1,58 +1,55 @@
 # Load order
 
-The in-game list shows **highest priority first**. The topmost pack defining a file wins. Minecraft 1.7.10 stores the selected packs in `options.txt` from lowest to highest priority. The examples below follow the in-game list.
+Minecraft 1.7.10 displays the highest priority first in the selected pack
+list. In `options.txt` the same pack comes last in `resourcePacks`.
 
-## Recommended: one pack
+## Full 2.2.2
 
-```
-# top of the list — your albedo
-1UU-Tex / Modernity / AE2-Dark / …
-
-# bottom — this project
-Modernity-GTNH-LabPBR-Full-2.2.1.zip
-```
-
-Nothing else to think about. The build check verifies that Full is an exact
-merge of the three modules in priority order.
-
-## Modular: three packs
+The audited GTNH 2.9.3 client uses this order, from top to bottom.
 
 ```
-# top of the list — your albedo
-1UU-Tex / Modernity / AE2-Dark / …
-
-# then, from highest to lowest priority
-Modernity-GTNH-LabPBR-Emissive-3.2.1.zip   # 969 _s, highest priority
-Modernity-GTNH-LabPBR-Metals-2.2.1.zip     # 5,167 _s, above Normals
-Modernity-GTNH-LabPBR-Normals-2.2.1.zip    # 33,101 _n + 29,232 _s
-```
-
-Why this order:
-
-| step | effect |
-|---|---|
-| Emissive | provides the highest-priority `_s` maps, including emissive accents |
-| Metals | provides tuned metal surfaces in its 5,167 `_s` maps |
-| Normals | fills in `_n` and `_s` paths that higher-priority packs do not define |
-
-Emissive belongs at the top so its light masks and surface values win on overlapping paths.
-
-Full 2.2.1 combines the three modules with their intended priority. The offline build check verifies its exact map set against that modular stack.
-
-## Local-only module
-
-If you built `build/restore.zip` yourself (see [building.md](building.md)), it goes directly above the 32× pack it repairs:
-
-```
-restore.zip                              # repaired glow layers, highest priority
+Modernity-GTNH-LabPBR-Full-2.2.2.zip
+EMT-S2X-Controller-Fix-1.0.zip
+ProceduralNormals-CoilHD-64x-v1.zip
 Modernity-32x-S2X-v2.zip
-Modernity-GTNH-LabPBR-Full-2.2.1.zip
+AE2-Dark-Mode.v.1.24.zip
+Modernity-GTNH-Dark-UI-2026-11-02.zip
+Modernity-2.9.x-2026-10-26.zip
+1UU-Tex-2.9x
 ```
 
-It must sit above the damaged pack, or the pack's blank layer still wins.
+Full contains only normal and specular maps for block textures. It leaves the
+colour images and their animation metadata to the source packs. None of
+the seven other packs above overlaps a Full map in the audited instance.
 
-## Checking that it took effect
+The EMT entry is an [optional local patch](building.md#optional-emt-display).
+It adds one S2X running face for the Ethereal Macerator. Skip that entry
+if you have not built it. Full works independently of this patch.
 
-1. `F3+T` to reload
-2. Look at any GT machine casing at a grazing angle — flat before, bevels and reflection after
-3. `latest.log` should have no `AtlasPBRLoader` lines mentioning `_s` unless you are running an animated-map pack from elsewhere
+Keep older LabPBR packs and `Modernity32x-Restore-v1.zip` disabled. Restore
+replaces some 32× standby panels with 16× animations. The GTNotLeisure Large
+Centrifuge uses one of these panels. With Restore disabled, deliberately
+empty S2X overlays stay transparent.
+
+## Separate modules
+
+To use modules, replace Full with the following three entries, keeping
+the rest of the list in order.
+
+```
+Modernity-GTNH-LabPBR-Emissive-3.2.2.zip
+Modernity-GTNH-LabPBR-Metals-2.2.2.zip
+Modernity-GTNH-LabPBR-Normals-2.2.2.zip
+```
+
+Emissive supplies the light masks. Metals adjusts the underlying reflective
+surfaces. Normals fills the remaining paths. The build checks that the merged
+files are byte-identical to Full.
+
+## Confirm in game
+
+Apply the selection or restart the client after an external change to
+`options.txt`. Press F3+T to reload resources after updating files in an
+already selected pack. On the centrifuge, check that the frame stays in
+place as the screen and warning strip light up. Compare a flat row of
+casings with edges next to hatches. See [troubleshooting](troubleshooting.md).

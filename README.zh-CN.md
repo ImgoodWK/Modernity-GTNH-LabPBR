@@ -1,14 +1,16 @@
 # Modernity LabPBR
 
-![Modernity LabPBR 2.2.1 封面，作者 Imgood](assets/cover.png)
+![Modernity LabPBR 2.2.2 封面，作者 Imgood](assets/cover.png)
 
-**Full 2.2.1 · 作者 Imgood**
+**Full 2.2.2 · 作者 Imgood**
 
-本版保留 2.1.0 的原版方块材质优化，补充 GT++、TecTech 等附属模组的表面细节，扩展 Structura 连接纹理、Chisel、路牌和线路的覆盖范围。
+本版统一了 GTNotLeisure 大型离心机组所用的 GT++ 面板及另外 10 组同类面板的待机与运行材质，修正机壳连接纹理的法线和 CoilHD 线圈尺寸。原版方块材质与 2.1.0 逐图校验一致。
 
-[下载 Full 2.2.1](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/download/v2.2.1/Modernity-GTNH-LabPBR-Full-2.2.1.zip) · [兼容清单](docs/compatibility-2.2.1.md) · [全部 305 个模组归档](docs/compatibility-mods.csv) · [逐项缺口](docs/compatibility-gaps.csv) · [构建指南](docs/building.md#local-v22-packages)
+[离心机修复前后对比图（离线模拟）](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/download/v2.2.2/centrifuge.png)
 
-面向 [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH)。在 GTNH 2.9.3-official 客户端离线模拟替换 Full 后，**34,523 / 38,712（89.18%）** 的方块底图路径同时具备法线和高光，较 2.1.0 增加 5,075 条。Full 单包配齐 75.30%。统计包含其他模组及已启用资源包提供的底图，未做游戏内实测。
+[下载 Full 2.2.2](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/download/v2.2.2/Modernity-GTNH-LabPBR-Full-2.2.2.zip) · [兼容清单](docs/compatibility-2.2.2.md) · [全部 305 个模组归档](docs/compatibility-mods.csv) · [逐项缺口](docs/compatibility-gaps.csv) · [构建指南](docs/building.md#local-v22-packages)
+
+面向 [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH)。在 GTNH 2.9.3-official 客户端当前启用的组合中，**34,523 / 38,712（89.18%）** 的方块底图路径同时具备法线和高光，较 2.1.0 增加 5,075 条。Full 单包配齐 75.30%。统计包含其他模组及已启用资源包提供的底图，未做游戏内实测。
 
 Modernity 重画了底图，但不带 `_n` / `_s`，所以开光影时机壳依旧是平的。本项目从 Modernity 自己的贴图生成这些映射，分辨率跟着 Modernity 走，机器外壳于是有了真实的倒角、金属反射和会亮的指示灯。
 
@@ -18,16 +20,16 @@ Modernity 重画了底图，但不带 `_n` / `_s`，所以开光影时机壳依�
 
 ---
 
-## 资源包 · 2.2.1
+## 资源包 · 2.2.2
 
 文件名统一是 `Modernity-GTNH-LabPBR-<模块>-<版本>.zip`。
 
 | | 包 | 内容 | 体积 |
 |---|---|---|---|
-| <img src="assets/icon-full.png" width="40"> | **Full 2.2.1** | 汇集下面三层，建议只启用这一包 | 62.8 MB |
-| <img src="assets/icon-normals.png" width="40"> | **Normals 2.2.1** | 33,101 张 `_n` + 29,232 张 `_s`，与底图尺寸配对 | 60.9 MB |
-| <img src="assets/icon-metals.png" width="40"> | **Metals 2.2.1** | 5,167 张 `_s`，改进金属表面参数 | 3.7 MB |
-| <img src="assets/icon-emissive.png" width="40"> | **Emissive 3.2.1** | 969 张 `_s`，处理指示灯、屏幕、舱门和灯带 | 0.5 MB |
+| <img src="assets/icon-full.png" width="40"> | **Full 2.2.2** | 汇集下面三层，建议只启用这一包 | 63.4 MB |
+| <img src="assets/icon-normals.png" width="40"> | **Normals 2.2.2** | 33,101 张 `_n` + 29,232 张 `_s`，与底图尺寸配对 | 61.7 MB |
+| <img src="assets/icon-metals.png" width="40"> | **Metals 2.2.2** | 5,167 张 `_s`，改进金属表面参数 | 3.6 MB |
+| <img src="assets/icon-emissive.png" width="40"> | **Emissive 3.2.2** | 980 张 `_s`，处理指示灯、屏幕、舱门和灯带 | 0.5 MB |
 
 **建议装 Full。** 分开安装模块时从高优先级到低优先级排列为 `Emissive → Metals → Normals`，使灯光和金属层覆盖基础层（见 [docs/load-order.md](docs/load-order.md)）。
 
@@ -40,12 +42,14 @@ Modernity 重画了底图，但不带 `_n` / `_s`，所以开光影时机壳依�
 
 发布包的贴图尺寸按构建时的 Modernity 组合确定。使用其他分辨率的底图时，请先确认尺寸匹配。
 
-本修正版按 32× S2X 底图构建。不要同时启用 `Modernity32x-Restore-v1.zip`，它会覆盖部分同名贴图并混入 16×动画层。
+本修正版按 32× S2X 底图构建。不要同时启用 `Modernity32x-Restore-v1.zip`，它会把部分待机面板换成另一套 16× 动画。S2X 中的空白图层会保持透明。选用 CoilHD 时，64× 线圈彩色动画由该包提供。
+
+EMT 天域加工机的正面两态共用表面参数。若要同时统一底图，可用自己的 S2X [生成本地补丁](docs/building.md#optional-emt-display)，在 Full 下方启用。
 
 ## 安装
 
-1. 从 [2.2.1 发布页](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.2.1) 下载 `Modernity-GTNH-LabPBR-Full-2.2.1.zip`，放进 `.minecraft/resourcepacks/`
-2. 选项 → 资源包 → 停用旧版 Full 和分包，启用新版 Full，放在 Modernity 等底图包**下方**
+1. 从 [2.2.2 发布页](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.2.2) 下载 `Modernity-GTNH-LabPBR-Full-2.2.2.zip`，放进 `.minecraft/resourcepacks/`
+2. 选项 → 资源包 → 停用旧版 Full 和分包，启用新版 Full 并置于**已选列表最上方**。S2X 排在 Modernity 上方，保持 Restore 停用
 3. `F3+T` 重载
 
 ## 效果
@@ -84,7 +88,7 @@ Modernity 重画了底图，但不带 `_n` / `_s`，所以开光影时机壳依�
 | 现象 | 原因 |
 |---|---|
 | GTNL 某些机器出现洋红/黑色方块 | `sciencenotleisure` 原始像素就是洋红，不是丢材质，与本包无关 |
-| 日志里 `_s` 报 `IndexOutOfBoundsException` | Angelica 对多帧 `_s` 的缺陷。本项目所有贴图都是单帧，不会触发 |
+| 日志里 `_s` 报 `IndexOutOfBoundsException` | Angelica 对多帧 `_s` 的缺陷。请检查日志中对应路径的动画描述和实际生效的资源包 |
 | 某个模组发光不对劲 | 内容是按启发式判定的，带贴图路径来提 issue |
 
 更多：[docs/troubleshooting.md](docs/troubleshooting.md)。

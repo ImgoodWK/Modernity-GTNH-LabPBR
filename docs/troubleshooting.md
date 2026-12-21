@@ -27,7 +27,9 @@ Unable to parse metadata from xxx_s.png : IndexOutOfBoundsException: Index: N, S
 
 `N` always equals `height / width`, i.e. the animation frame count. Angelica's `AtlasPBRLoader` cannot parse a **multi-frame** `_s` / `_n`; single-frame maps never trigger it.
 
-Every map in this project is single-frame, so this pack cannot cause that error. If you see it, the offending file comes from another pack. To find which, list the `_s.png` entries in your packs and look for one whose height is a multiple of its width and larger than it:
+The v2 build flattens recognised animation strips and retains static model sheets.
+Check the source metadata before treating a tall image as an animation.
+To locate candidate maps, list entries with a height that is a multiple of the width.
 
 ```bash
 python - <<'EOF'
@@ -77,11 +79,20 @@ Three causes:
 
 Some 32× packs (Modernity 32×-S2X among them) override glow and indicator layers with transparent or single-frame versions. The layers do not disappear from the block — they are replaced by an empty image, so the light goes out.
 
-Fix locally with `src/build_repair.py`, which compares every top-priority override against the jar and restores the erased / frozen / shrunken ones from the best lower-priority source. It writes `build/restore.zip` — **that output contains third-party pixels, so it is never distributed**. Keep it directly above the 32× pack it repairs, and keep it out of any release.
+For 2.2.2, keep S2X above the base Modernity pack, place Full at the top
+and disable `Modernity32x-Restore-v1.zip`. The older Restore file replaces
+some GT++ standby faces with a different 16× design. A fully transparent
+colour layer stays invisible even with a valid PBR mask.
+
+## The centrifuge still shows a broken edge
+
+Check a flat wall of identical centrifuge casings and then the joints around
+the controller and hatches. Full controls surface shading. MyCTMLib and the
+machine renderer select which edges connect. If a missing half-edge persists
+without shaders, record the face orientation and neighbouring block types.
 
 ## Performance
 
-`Normals` is 47,473 PNGs. Angelica uploads them into the atlas, so VRAM use scales with your albedo resolution, not with the number of maps. If you are short on VRAM:
-
-- use `Normals` + `Emissive` and skip `Metals`
-- or run 16× albedo packs; the maps pair down to 16× automatically
+Normals 2.2.2 contains 62,333 maps. The texture atlas resolution affects
+VRAM usage. When changing albedo resolution, rebuild the maps and verify
+dimensions against that stack.

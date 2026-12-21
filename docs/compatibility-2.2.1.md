@@ -1,5 +1,7 @@
 # GTNH 2.9.3-official 兼容清单
 
+> 本次核查已由 [2.2.2 兼容清单](compatibility-2.2.2.md) 更正。2.2.1 未纳入 CoilHD 尺寸检查，原版材质也被重复处理。请以新版清单和 CSV 为准。
+
 **Modernity LabPBR Full 2.2.1 · Imgood · Minecraft 1.7.10**
 
 [下载 Full](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/download/v2.2.1/Modernity-GTNH-LabPBR-Full-2.2.1.zip) · [模组归档清单](compatibility-mods.csv) · [全部资源域](compatibility-namespaces.csv) · [未配齐路径明细](compatibility-gaps.csv) · [统计 JSON](compatibility-summary.json)

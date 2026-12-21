@@ -1,14 +1,16 @@
 # Modernity LabPBR
 
-![Modernity LabPBR 2.2.1 by Imgood](assets/cover.png)
+![Modernity LabPBR 2.2.2 by Imgood](assets/cover.png)
 
-**Full 2.2.1 · Imgood**
+**Full 2.2.2 · Imgood**
 
-This release preserves the 2.1.0 vanilla materials, refines GT++ and TecTech surfaces, and extends coverage for Structura, Chisel, road signs and circuits.
+Full 2.2.2 aligns the idle and running faces of the GTNotLeisure Large Centrifuge and ten other GT++ controller designs. It also corrects connected casing normals and CoilHD map sizes. Vanilla maps match 2.1.0 byte for byte.
 
-[Download Full 2.2.1](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/download/v2.2.1/Modernity-GTNH-LabPBR-Full-2.2.1.zip) · [Compatibility](docs/compatibility-2.2.1.md) · [All 305 mod archives](docs/compatibility-mods.csv) · [Remaining paths](docs/compatibility-gaps.csv) · [Build](docs/building.md#local-v22-packages) · [中文](README.zh-CN.md)
+[Offline centrifuge comparison](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/download/v2.2.2/centrifuge.png)
 
-Procedurally generated **normal, specular and emissive maps** for [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH). On the audited GTNH 2.9.3-official client, the simulated Full 2.2.1 stack pairs **34,523 / 38,712 (89.18%)** block texture paths, up 5,075 from 2.1.0. Full alone pairs 75.30%. These figures come from an offline file audit. In-game rendering remains untested.
+[Download Full 2.2.2](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/download/v2.2.2/Modernity-GTNH-LabPBR-Full-2.2.2.zip) · [Compatibility](docs/compatibility-2.2.2.md) · [All 305 mod archives](docs/compatibility-mods.csv) · [Remaining paths](docs/compatibility-gaps.csv) · [Build](docs/building.md#local-v22-packages) · [中文](README.zh-CN.md)
+
+Procedurally generated **normal, specular and emissive maps** for [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH). On the audited GTNH 2.9.3-official client, the installed Full 2.2.2 stack pairs **34,523 / 38,712 (89.18%)** block texture paths, up 5,075 from 2.1.0. Full alone pairs 75.30%. These figures come from an offline file audit. In-game rendering remains untested.
 
 Modernity redraws the albedo but ships no `_n` / `_s`, so every casing still reads flat under shaders. This project generates those maps from Modernity's own textures, at the resolution Modernity resolves to, so machine casings pick up real bevels, metal reflections and glowing indicator lights.
 
@@ -18,16 +20,16 @@ Modernity redraws the albedo but ships no `_n` / `_s`, so every casing still rea
 
 ---
 
-## Resource packs · 2.2.1
+## Resource packs · 2.2.2
 
 Every file is named `Modernity-GTNH-LabPBR-<module>-<version>.zip`.
 
 | | Pack | Contents | Size |
 |---|---|---|---|
-| <img src="assets/icon-full.png" width="40"> | **Full 2.2.1** | Everything below, stacked in priority order. Install just this one. | 62.8 MB |
-| <img src="assets/icon-normals.png" width="40"> | **Normals 2.2.1** | 33,101 `_n` + 29,232 `_s`, paired to the albedo resolution in your pack stack | 60.9 MB |
-| <img src="assets/icon-metals.png" width="40"> | **Metals 2.2.1** | 5,167 `_s` for metal surface properties | 3.7 MB |
-| <img src="assets/icon-emissive.png" width="40"> | **Emissive 3.2.1** | 969 `_s` for indicator lights, screens, hatch accents and light strips | 0.5 MB |
+| <img src="assets/icon-full.png" width="40"> | **Full 2.2.2** | Everything below, stacked in priority order. Install just this one. | 63.4 MB |
+| <img src="assets/icon-normals.png" width="40"> | **Normals 2.2.2** | 33,101 `_n` + 29,232 `_s`, paired to the albedo resolution in your pack stack | 61.7 MB |
+| <img src="assets/icon-metals.png" width="40"> | **Metals 2.2.2** | 5,167 `_s` for metal surface properties | 3.6 MB |
+| <img src="assets/icon-emissive.png" width="40"> | **Emissive 3.2.2** | 980 `_s` for indicator lights, screens, hatch accents and light strips | 0.5 MB |
 
 Use **Full** unless you want to toggle one layer independently. For a modular installation, arrange the packs from highest to lowest priority as `Emissive → Metals → Normals` (see [docs/load-order.md](docs/load-order.md)).
 
@@ -40,12 +42,14 @@ Use **Full** unless you want to toggle one layer independently. For a modular in
 
 The released maps use the resolutions of the Modernity stack at build time. Check dimensions before using other albedo packs.
 
-This corrective build uses the 32× S2X albedo. Leave `Modernity32x-Restore-v1.zip` disabled because it overrides some matching paths with 16× animation layers.
+This corrective build uses the 32× S2X albedo. Leave `Modernity32x-Restore-v1.zip` disabled because it replaces some 32× standby panels with unrelated 16× animations. Blank layers supplied by S2X remain transparent. The optional CoilHD pack supplies the 64× animated coil colours.
+
+The EMT Ethereal Macerator shares one surface across both states. To match its colours as well, [generate the optional local display patch](docs/building.md#optional-emt-display) from your own S2X pack and enable it below Full.
 
 ## Install
 
-1. Download `Modernity-GTNH-LabPBR-Full-2.2.1.zip` from the [2.2.1 release](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.2.1) into `.minecraft/resourcepacks/`
-2. Options → Resource Packs → disable older Full and modular packs. Enable the new Full **below** Modernity and other albedo packs.
+1. Download `Modernity-GTNH-LabPBR-Full-2.2.2.zip` from the [2.2.2 release](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.2.2) into `.minecraft/resourcepacks/`
+2. Options → Resource Packs → disable older Full and modular packs. Enable the new Full **at the top** of the selected list. Keep S2X above Modernity and leave Restore disabled.
 3. `F3+T` to reload
 
 ## What it looks like
@@ -87,7 +91,7 @@ Full details, including the channel semantics and the pairing rule: [docs/how-it
 | Symptom | Cause |
 |---|---|
 | Magenta/black blocks on some GTNL machines | `sciencenotleisure` ships those pixels magenta on purpose — not a missing texture, not this pack |
-| Animated `_s` maps `IndexOutOfBoundsException` in the log | Angelica bug with multi-frame `_s`. Every map here is single-frame, so it never triggers |
+| Animated `_s` maps `IndexOutOfBoundsException` in the log | Angelica bug with multi-frame `_s`. Check the source animation metadata and the winning layer for that path |
 | Glow looks wrong on a mod we do not know | Generated from content heuristics; open an issue with the sprite path |
 
 More: [docs/troubleshooting.md](docs/troubleshooting.md).

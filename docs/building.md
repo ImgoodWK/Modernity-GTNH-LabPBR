@@ -10,25 +10,30 @@ The build reads the base packs listed in `ALBEDO_PACKS` in
 fall back to the client and archives anywhere below `mods/`, including
 mod-owned cache archives.
 
-Place the original published inputs in `resourcepacks/` with their
-`Modernity-GTNH-LabPBR-` prefix. The corrective build needs the previous release modules `Normals-2.2.0.zip`, `Metals-2.2.0.zip` and `Emissive-3.2.0.zip`. Verification and previews also
-need `Full-1.0.0.zip` for comparison. For the public manifest and the vanilla
+Set `LABPBR_INPUT_DIR` to the directory containing the four historical ZIPs
+with the `Modernity-GTNH-LabPBR-` prefix. It defaults to the instance's
+`resourcepacks/` directory. Use `Normals-1.0.0.zip`, `Metals-1.0.0.zip` and
+`Emissive-2.1.0.zip` as the original sources, plus `Full-1.0.0.zip` for QA and
+previews. Using previously processed v2 modules would apply the material pass
+twice. The client, mod and colour sources always come from `GTNH_ROOT`.
+For the public manifest and the vanilla
 regression check, also put the [previous release](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.1.0)
 `Modernity-GTNH-LabPBR-Full-2.1.0.zip` in `dist/` or pass its path with `--baseline`.
 
 ```powershell
 $env:GTNH_ROOT = "C:\path\to\GTNH-instance"
+$env:LABPBR_INPUT_DIR = "C:\path\to\original-modules"
 python src/build_v2.py
 python src/qa_v2.py
-python src/audit_coverage.py --full dist/Modernity-GTNH-LabPBR-Full-2.2.1.zip
+python src/audit_coverage.py --full dist/Modernity-GTNH-LabPBR-Full-2.2.2.zip
 python src/audit_vanilla.py --baseline dist/Modernity-GTNH-LabPBR-Full-2.1.0.zip
-python src/compatibility.py --full dist/Modernity-GTNH-LabPBR-Full-2.2.1.zip --dest docs
+python src/compatibility.py --full dist/Modernity-GTNH-LabPBR-Full-2.2.2.zip --dest docs
 python -m unittest discover -s src -p "test_*.py"
 python src/render_v2.py --overview
 ```
 
-Use `Full-2.2.1` alone. For separate modules, order them from highest to lowest
-priority as `Emissive-3.2.1`, `Metals-2.2.1` and `Normals-2.2.1`. Archives go
+Use `Full-2.2.2` alone. For separate modules, order them from highest to lowest
+priority as `Emissive-3.2.2`, `Metals-2.2.2` and `Normals-2.2.2`. Archives go
 under `dist/`.
 Five offline comparison plates go under `dist/preview/`. The optional
 `--overview` combines them with the latest audit results. They use fixed
@@ -48,14 +53,39 @@ fill empty smoothness and reflectance only on selected unlit surfaces,
 preserving the original blue and alpha channels. The original animated colour images stay in the source packs.
 The generator processes Chisel CTM tiles and Railcraft gauges independently
 to avoid sampling across sprite boundaries.
-Legacy MCPatcher coil images remain byte-identical to the older Full archive.
-Keep CoilHD above LabPBR when using its 64 px coil textures and animations.
+For linked square MyCTMLib sheets, the generator verifies the namespace,
+case-sensitive path and 2× width before updating both the base and connected
+normals. The GT++ controller checks use 32× S2X, with Restore disabled.
+Only four-frame faces with a fixed glow mask and matching silhouettes share
+relief. Glow overlays use the union of visible lamp locations across frames.
+
+Include `ProceduralNormals-CoilHD-64x-v1.zip` to reproduce the 64 px surface
+maps at both MCPatcher locations. Its colour frames keep animating. The build
+uses the median colour for relief, checks alpha across frames and retains
+the original surface values. Without that source the legacy coil layers
+are copied as a fallback.
 
 QA checks archive CRCs, entry uniqueness, reported counts, exact module
 precedence, legacy map retention, PNG validity and paired dimensions. It
 checks new paths for native conflicts, verifies dimensions against the base or
 reviewed frame and rejects new specular images with empty surface channels.
 It also checks each module's author, version, description and distinct icon.
+
+### Optional EMT display
+
+The Ethereal Macerator in EMT 1.7.27 uses different designs for its two
+fronts when S2X supplies only the idle face. Full gives both states the
+same shallow relief. To also match the colours, set `GTNH_ROOT` as above
+and run `python src/build_emt.py`. Copy the resulting
+`build/local/EMT-S2X-Controller-Fix-1.0.zip` into `resourcepacks/` and
+enable it directly below Full and above S2X. The script checks the idle
+pixels and changes only the display in the active face. This ZIP contains
+locally derived S2X artwork. Keep it private.
+
+QA compares the source and width of each matching active/idle PNG under
+`textures/blocks/`, including glow pairs. It reports the optional EMT
+patch status and checks its active image against the standby design.
+File naming alone cannot establish which sprites a renderer uses.
 
 ### Vanilla materials
 
@@ -116,7 +146,7 @@ caches from mod archives, and lists each unresolved path in
 The script compares the installed stack, the 2.1.0 stack, Full alone and the
 replacement stack. It rejects lost effective pairs and checks final layer dimensions
 against each other and against the base or its square animation frame. The release overview
-is maintained in `docs/compatibility-2.2.1.md`.
+is maintained in `docs/compatibility-2.2.2.md`.
 
 ## Historical v1 build
 
@@ -196,7 +226,7 @@ Finds albedo layers that a higher-priority 32× pack replaced with a transparent
 python src/build_repair.py --go
 ```
 
-Copy `build/restore.zip` into `resourcepacks/` and keep it directly above the 32× pack it repairs. Keep it out of any release.
+This is a historical repair tool. Leave its output disabled for the 2.2.2 S2X stack. Restoring individual 16× overlays can split controller states across two designs.
 
 ## Historical v1 pack naming
 

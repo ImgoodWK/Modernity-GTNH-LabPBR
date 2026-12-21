@@ -1,4 +1,4 @@
-﻿客户端归档,Mod ID 与名称或归档名,资源域,底图PNG路径数,原客户端栈配对,Full 2.1.0组合配对,Full 2.2.1单包配对,Full 2.2.1组合配对,较2.1.0新增配对,未配齐路径数,剩余路径核查说明,判定
+﻿客户端归档,Mod ID 与名称或归档名,资源域,底图PNG路径数,当前客户端组合配对,Full 2.1.0组合配对,Full 2.2.2单包配对,Full 2.2.2组合配对,较2.1.0新增配对,未配齐路径数,剩余路径核查说明,判定
 mods/+unimixins-all-1.7.10-0.3.1.jar,gtnhmixins (UniMixins: GTNHMixins) / mixinbooterlegacy (UniMixins: MixinBooterLegacy) / mixinextras (UniMixins: MixinExtras) / mixingasm (UniMixins: Mixingasm) / spongemixins (UniMixins: SpongeMixins) / unimixins (UniMixins) / unimixins-compat (UniMixins: Compatibility) / unimixins-mixin (UniMixins: Mixin (UniMix)),,0,0,0,0,0,0,0,,未发现方块底图，配对率不适用
 mods/1anextratouch-0.0.12.jar,anextratouch (An Extra Touch),anextratouch,13,0,0,0,0,0,13,特效图层 13,有方块底图
 mods/1conditional_mixin-1.1.0.jar,1conditional_mixin-1.1.0,,0,0,0,0,0,0,0,,未发现方块底图，配对率不适用

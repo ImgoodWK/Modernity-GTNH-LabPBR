@@ -13,20 +13,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 The modules are versioned independently so an issue report can be matched to the
 exact pack that produced it.
 
+## [2.2.2] — 2026-12-21
+
+- Rebuilt from the original modules and verified all vanilla map checksums against 2.1.0.
+- Recalculated 427 CTM normals and 421 associated base normals. The casing and its connected sheet use the same relief strength.
+- Checked 36 GT++ controller pairs and 68 glow masks against S2X. Eleven matched designs share a surface, including the face used by GTNotLeisure's Large Centrifuge.
+- Checked the sources and widths of 956 active/idle pairs. Added shared EMT macerator surface maps and an optional [local display patch](docs/building.md#optional-emt-display).
+- Matched 112 CoilHD sprites to 64 px companions in both MCPatcher locations. Restored coil checks to the dimension audit.
+- Verified the installed GTNH 2.9.3 stack with Full at highest priority and Restore disabled. See the [compatibility report](docs/compatibility-2.2.2.md).
+
 ## [2.2.1] — 2026-12-21
 
-A corrective release for the GTNH 2.9.3 client.
-
-- Rebuilt the Full stack against the 32× S2X albedo only. The optional
-  `Modernity32x-Restore-v1.zip` is no longer included in the build stack because
-  it overrides 244 matching block paths with incompatible dimensions.
-- Repaired 259 square GregTech-family CTM normal maps by computing each 2×2
-  atlas quadrant independently. GT++, GregTech and TecTech CTM seams are no
-  longer sampled across neighbouring tiles.
-- Verified 44 GT++ controller state pairs after removing the Restore/S2X
-  16×/32× collision. The centrifuge idle and active faces now resolve at 32×.
-- All 20 offline tests pass. The client was updated without deleting the
-  original Restore archive.
+This first CTM pass disabled Restore and isolated GT-family atlas tiles.
+It reused processed modules and omitted CoilHD from the size check.
+Use 2.2.2 for the corrected build and audit.
 
 ## [2.2.0] — 2026-12-21
 

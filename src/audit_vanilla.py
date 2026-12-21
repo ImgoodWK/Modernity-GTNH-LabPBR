@@ -9,7 +9,7 @@ from zipfile import ZipFile
 import numpy as np
 
 from audit_coverage import index, inventory, write_csv
-from build_v2 import PREFIX, SFX, VERSIONS, filename
+from build_v2 import PREFIX, SFX, VERSIONS, filename, input_dir
 from vanilla import BASE, pixels
 
 
@@ -44,7 +44,7 @@ def audit(root, dest, baseline):
     totals, gaps, rows = Counter(), Counter(), []
     available = set(inventory(root, baseline)[0])
     with (ZipFile(client) as jar,
-          ZipFile(root / 'resourcepacks' / (PREFIX+'Full-1.0.0.zip')) as v1,
+          ZipFile(input_dir(root) / (PREFIX+'Full-1.0.0.zip')) as v1,
           ZipFile(baseline) as old, ZipFile(dest / filename('Full')) as new):
         before = json.loads(old.read('pbr-build.json'))['version']
         info = json.loads(new.read('pbr-build.json'))
