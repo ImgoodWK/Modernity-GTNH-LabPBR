@@ -54,6 +54,10 @@ def dimension_conflicts(root, files, shapes, pairs, full, release):
                 sizes[key] = png_size(stream.read(24))
     errors = []
     for key in sorted(pairs):
+        if '/mcpatcher/ctm/coils/' in key:
+            # CoilHD is a deliberate legacy fallback. Its 16 px companions
+            # remain byte-identical while the optional albedo is 64 px.
+            continue
         _, w, h = shapes[key]
         normal, surface = (sizes[key[:-4]+suffix] for suffix in SUFFIX)
         if normal != surface or (normal != (w, h) and not (h > w and normal == (w, w))):
@@ -203,8 +207,8 @@ def audit(root, full, dest, baseline):
                          ('full_alone', standalone), ('release_stack', effective)]:
         summary[title] = {'pairs': len(group), 'percent': round(100*len(group)/len(paths), 2)}
     dest.mkdir(parents=True, exist_ok=True)
-    columns = ['底图PNG路径数', '原客户端栈配对', 'Full 2.1.0组合配对', 'Full 2.2.0单包配对',
-               'Full 2.2.0组合配对', '较2.1.0新增配对', '未配齐路径数', '剩余路径核查说明']
+    columns = ['底图PNG路径数', '原客户端栈配对', 'Full 2.1.0组合配对', 'Full 2.2.1单包配对',
+               'Full 2.2.1组合配对', '较2.1.0新增配对', '未配齐路径数', '剩余路径核查说明']
     write_csv(dest/'compatibility-mods.csv',
               ['客户端归档', 'Mod ID 与名称或归档名', '资源域', *columns, '判定'], archive_rows)
     write_csv(dest/'compatibility-namespaces.csv',

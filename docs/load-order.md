@@ -9,7 +9,7 @@ The in-game list shows **highest priority first**. The topmost pack defining a f
 1UU-Tex / Modernity / AE2-Dark / …
 
 # bottom — this project
-Modernity-GTNH-LabPBR-Full-2.2.0.zip
+Modernity-GTNH-LabPBR-Full-2.2.1.zip
 ```
 
 Nothing else to think about. The build check verifies that Full is an exact
@@ -22,9 +22,9 @@ merge of the three modules in priority order.
 1UU-Tex / Modernity / AE2-Dark / …
 
 # then, from highest to lowest priority
-Modernity-GTNH-LabPBR-Emissive-3.2.0.zip   # 969 _s, highest priority
-Modernity-GTNH-LabPBR-Metals-2.2.0.zip     # 5,167 _s, above Normals
-Modernity-GTNH-LabPBR-Normals-2.2.0.zip    # 33,101 _n + 29,232 _s
+Modernity-GTNH-LabPBR-Emissive-3.2.1.zip   # 969 _s, highest priority
+Modernity-GTNH-LabPBR-Metals-2.2.1.zip     # 5,167 _s, above Normals
+Modernity-GTNH-LabPBR-Normals-2.2.1.zip    # 33,101 _n + 29,232 _s
 ```
 
 Why this order:
@@ -37,7 +37,7 @@ Why this order:
 
 Emissive belongs at the top so its light masks and surface values win on overlapping paths.
 
-Full 2.2.0 combines the three modules with their intended priority. The offline build check verifies its exact map set against that modular stack.
+Full 2.2.1 combines the three modules with their intended priority. The offline build check verifies its exact map set against that modular stack.
 
 ## Local-only module
 
@@ -46,7 +46,7 @@ If you built `build/restore.zip` yourself (see [building.md](building.md)), it g
 ```
 restore.zip                              # repaired glow layers, highest priority
 Modernity-32x-S2X-v2.zip
-Modernity-GTNH-LabPBR-Full-2.2.0.zip
+Modernity-GTNH-LabPBR-Full-2.2.1.zip
 ```
 
 It must sit above the damaged pack, or the pack's blank layer still wins.

@@ -144,6 +144,14 @@ class CoverageTests(TestCase):
         lum[:, 16:] = 255
         np.testing.assert_array_equal(first, normals('chisel', 'glass/test', lum, alpha))
 
+    def test_gt_ctm_normals_do_not_cross_atlas_quadrants(self):
+        lum = np.zeros((32, 32), dtype='f')
+        lum[:16, :16] = 230
+        alpha = np.full_like(lum, 255)
+        normal = normals('miscutils', 'tileentities/machine_casing_centrifuge_ctm', lum, alpha)
+        self.assertTrue(np.all(normal[:16, :16, :2] == 128))
+        self.assertTrue(np.all(normal[16:, 16:, :2] == 128))
+
     def test_preserve_masks_and_native_map(self):
         stem = 'assets/chisel/textures/blocks/sheetmetal/plating'
         base = np.full((16, 16, 4), 255, dtype='uint8')

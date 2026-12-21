@@ -19,9 +19,9 @@ import vanilla
 
 PREFIX = 'Modernity-GTNH-LabPBR-'
 AUTHOR = 'Imgood'
-VERSIONS = {'Normals': '2.2.0', 'Metals': '2.2.0', 'Emissive': '3.2.0', 'Full': '2.2.0'}
+VERSIONS = {'Normals': '2.2.1', 'Metals': '2.2.1', 'Emissive': '3.2.1', 'Full': '2.2.1'}
 ART = Path(__file__).resolve().parents[1] / 'assets'
-INPUTS = {'Normals': '1.0.0', 'Metals': '1.0.0', 'Emissive': '2.1.0'}
+INPUTS = {'Normals': '2.2.0', 'Metals': '2.2.0', 'Emissive': '3.2.0'}
 SFX = ('_s.png', '_n.png')
 
 

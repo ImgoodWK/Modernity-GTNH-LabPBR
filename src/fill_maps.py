@@ -356,7 +356,8 @@ def normals(ns, name, lum, alpha):
         strength = .12
     if ns == 'railcraft' and (name.endswith('.gauge') or name in ('glass', 'tracks/track.locking')):
         step = min(w, h)
-    elif ((ns == 'chisel' and name.endswith('-ctm') or ns == 'seamlab' and name.endswith('_ctm'))
+    elif ((ns == 'chisel' and name.endswith('-ctm') or ns == 'seamlab' and name.endswith('_ctm')
+           or ns in ('gregtech', 'miscutils', 'tectech') and name.endswith('_ctm'))
           and w == h and w % 2 == 0):
         step = w // 2
     else:
@@ -390,6 +391,10 @@ def generated(stem, stack, existing, counts):
     ns = stem.split('/')[1]
     name = stem.split('/textures/blocks/')[-1].lower()
     missing = {s for s in SUFFIXES if s not in existing and stem+s not in stack.sources}
+    force_ctm_normal = (ns in ('gregtech', 'miscutils', 'tectech')
+                        and name.endswith('_ctm') and '_n.png' in existing)
+    if force_ctm_normal:
+        missing.add('_n.png')
     # Generate fresh maps from the panel base only. Never alter the client jar.
     undersized_base = not existing and oversized_seamlab(stem, stack)
     if undersized_base:
@@ -440,6 +445,8 @@ def generated(stem, stack, existing, counts):
     if missing:
         if undersized_base:
             counts['seamlab_size_repairs'] += 1
+        if force_ctm_normal:
+            counts['ctm_normals_repaired'] += 1
         counts['generated_' + ns + '_maps'] += len(missing)
         counts['generated_maps'] += len(missing)
         if png_size(raw) != (w, h):

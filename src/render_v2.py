@@ -250,16 +250,25 @@ def overview(folder, font, facts, client):
         draw.text((x, y), value, fill=color, font=ImageFont.truetype(str(font), size),
                   anchor=anchor)
     accent, muted = '#5fe0c2', '#afbfcb'
-    before, after = facts['previous_stack'], facts['stack']
+    # The compatibility audit calls the pre-release comparison `baseline_stack`.
+    # Older coverage reports used `previous_stack` for the currently installed
+    # stack, which made the overview show identical old and new percentages.
+    before = facts.get('baseline_stack', facts.get('previous_stack'))
+    after = facts.get('release_stack', facts.get('stack'))
+    total_paths = after.get('total', facts.get('unique_block_texture_paths',
+                                                  facts.get('stack', {}).get('total', 0)))
+    def coverage_percent(row):
+        return row.get('paired_percent', row.get('percent', 0))
     label(60, 72, 'MODERNITY    /    LabPBR   '+VERSIONS['Full']+'       +       GTNH   '+client, 38, accent)
     label(55, 204, '方块材质覆盖与渲染对比', 86)
-    label(60, 321, f"本机 {after['total']:,} 条方块底图路径，统计同时具备法线和光泽层的比例", 39, muted)
+    label(60, 321, f"本机 {total_paths:,} 条方块底图路径，统计同时具备法线和光泽层的比例", 39, muted)
     for idx, (name, row, color) in enumerate((('旧版', before, muted), ('新版', after, accent))):
         y = 453 + 111*idx
         label(60, y, name, 43, color)
         draw.rounded_rectangle((210, y-16, 1390, y+16), 16, '#273746')
-        draw.rounded_rectangle((210, y-16, 210+1180*row['paired_percent']/100, y+16), 16, color)
-        label(1700, y, f"{row['paired_percent']:.2f}%", 58, color, 'rm')
+        percent = coverage_percent(row)
+        draw.rounded_rectangle((210, y-16, 210+1180*percent/100, y+16), 16, color)
+        label(1700, y, f"{percent:.2f}%", 58, color, 'rm')
     for idx, (key, title) in enumerate((('chisel', 'Chisel 全部底图'),
                                         ('opaque_square', '全不透明方形底图'),
                                         ('gt_iconsets', 'GT 机器与部件图标'))):
@@ -306,5 +315,15 @@ if __name__ == '__main__':
             sheet.save(folder/'vanilla.png')
     if opt.overview:
         facts = json.loads((opt.dest/'coverage_summary.json').read_text(encoding='utf-8'))
+        # `audit_coverage.py` reports the active stack under `previous_stack`.
+        # When the public compatibility report is available, use its actual
+        # pre-release and release-stack comparison for the overview bars.
+        if 'baseline_stack' not in facts:
+            report = Path(__file__).resolve().parents[1] / 'docs' / 'compatibility-summary.json'
+            if report.exists():
+                compatibility = json.loads(report.read_text(encoding='utf-8'))
+                for key in ('baseline_stack', 'release_stack'):
+                    if key in compatibility:
+                        facts[key] = compatibility[key]
         overview(folder, opt.font, facts, client)
         print('overview', flush=True)

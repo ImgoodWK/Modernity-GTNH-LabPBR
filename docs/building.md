@@ -11,8 +11,7 @@ fall back to the client and archives anywhere below `mods/`, including
 mod-owned cache archives.
 
 Place the original published inputs in `resourcepacks/` with their
-`Modernity-GTNH-LabPBR-` prefix. The build needs `Normals-1.0.0.zip`,
-`Metals-1.0.0.zip` and `Emissive-2.1.0.zip`. Verification and previews also
+`Modernity-GTNH-LabPBR-` prefix. The corrective build needs the previous release modules `Normals-2.2.0.zip`, `Metals-2.2.0.zip` and `Emissive-3.2.0.zip`. Verification and previews also
 need `Full-1.0.0.zip` for comparison. For the public manifest and the vanilla
 regression check, also put the [previous release](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.1.0)
 `Modernity-GTNH-LabPBR-Full-2.1.0.zip` in `dist/` or pass its path with `--baseline`.
@@ -21,15 +20,15 @@ regression check, also put the [previous release](https://github.com/ImgoodWK/Mo
 $env:GTNH_ROOT = "C:\path\to\GTNH-instance"
 python src/build_v2.py
 python src/qa_v2.py
-python src/audit_coverage.py --full dist/Modernity-GTNH-LabPBR-Full-2.2.0.zip
+python src/audit_coverage.py --full dist/Modernity-GTNH-LabPBR-Full-2.2.1.zip
 python src/audit_vanilla.py --baseline dist/Modernity-GTNH-LabPBR-Full-2.1.0.zip
-python src/compatibility.py --full dist/Modernity-GTNH-LabPBR-Full-2.2.0.zip --dest docs
+python src/compatibility.py --full dist/Modernity-GTNH-LabPBR-Full-2.2.1.zip --dest docs
 python -m unittest discover -s src -p "test_*.py"
 python src/render_v2.py --overview
 ```
 
-Use `Full-2.2.0` alone. For separate modules, order them from highest to lowest
-priority as `Emissive-3.2.0`, `Metals-2.2.0` and `Normals-2.2.0`. Archives go
+Use `Full-2.2.1` alone. For separate modules, order them from highest to lowest
+priority as `Emissive-3.2.1`, `Metals-2.2.1` and `Normals-2.2.1`. Archives go
 under `dist/`.
 Five offline comparison plates go under `dist/preview/`. The optional
 `--overview` combines them with the latest audit results. They use fixed
@@ -117,7 +116,7 @@ caches from mod archives, and lists each unresolved path in
 The script compares the installed stack, the 2.1.0 stack, Full alone and the
 replacement stack. It rejects lost effective pairs and checks final layer dimensions
 against each other and against the base or its square animation frame. The release overview
-is maintained in `docs/compatibility-2.2.0.md`.
+is maintained in `docs/compatibility-2.2.1.md`.
 
 ## Historical v1 build
 

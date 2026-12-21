@@ -1,14 +1,14 @@
 # Modernity LabPBR
 
-![Modernity LabPBR 2.2.0 by Imgood](assets/cover.png)
+![Modernity LabPBR 2.2.1 by Imgood](assets/cover.png)
 
-**Full 2.2.0 · Imgood**
+**Full 2.2.1 · Imgood**
 
 This release preserves the 2.1.0 vanilla materials, refines GT++ and TecTech surfaces, and extends coverage for Structura, Chisel, road signs and circuits.
 
-[Download Full 2.2.0](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/download/v2.2.0/Modernity-GTNH-LabPBR-Full-2.2.0.zip) · [Compatibility](docs/compatibility-2.2.0.md) · [All 305 mod archives](docs/compatibility-mods.csv) · [Remaining paths](docs/compatibility-gaps.csv) · [Build](docs/building.md#local-v22-packages) · [中文](README.zh-CN.md)
+[Download Full 2.2.1](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/download/v2.2.1/Modernity-GTNH-LabPBR-Full-2.2.1.zip) · [Compatibility](docs/compatibility-2.2.1.md) · [All 305 mod archives](docs/compatibility-mods.csv) · [Remaining paths](docs/compatibility-gaps.csv) · [Build](docs/building.md#local-v22-packages) · [中文](README.zh-CN.md)
 
-Procedurally generated **normal, specular and emissive maps** for [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH). On the audited GTNH 2.9.3-official client, the simulated Full 2.2.0 stack pairs **34,523 / 38,712 (89.18%)** block texture paths, up 5,075 from 2.1.0. Full alone pairs 75.30%. These figures come from an offline file audit. In-game rendering remains untested.
+Procedurally generated **normal, specular and emissive maps** for [Modernity-GTNH](https://github.com/ModernityGTNH/Modernity-GTNH). On the audited GTNH 2.9.3-official client, the simulated Full 2.2.1 stack pairs **34,523 / 38,712 (89.18%)** block texture paths, up 5,075 from 2.1.0. Full alone pairs 75.30%. These figures come from an offline file audit. In-game rendering remains untested.
 
 Modernity redraws the albedo but ships no `_n` / `_s`, so every casing still reads flat under shaders. This project generates those maps from Modernity's own textures, at the resolution Modernity resolves to, so machine casings pick up real bevels, metal reflections and glowing indicator lights.
 
@@ -18,16 +18,16 @@ Modernity redraws the albedo but ships no `_n` / `_s`, so every casing still rea
 
 ---
 
-## Resource packs · 2.2.0
+## Resource packs · 2.2.1
 
 Every file is named `Modernity-GTNH-LabPBR-<module>-<version>.zip`.
 
 | | Pack | Contents | Size |
 |---|---|---|---|
-| <img src="assets/icon-full.png" width="40"> | **Full 2.2.0** | Everything below, stacked in priority order. Install just this one. | 63.0 MB |
-| <img src="assets/icon-normals.png" width="40"> | **Normals 2.2.0** | 33,101 `_n` + 29,232 `_s`, paired to the albedo resolution in your pack stack | 61.3 MB |
-| <img src="assets/icon-metals.png" width="40"> | **Metals 2.2.0** | 5,167 `_s` for metal surface properties | 3.7 MB |
-| <img src="assets/icon-emissive.png" width="40"> | **Emissive 3.2.0** | 969 `_s` for indicator lights, screens, hatch accents and light strips | 0.5 MB |
+| <img src="assets/icon-full.png" width="40"> | **Full 2.2.1** | Everything below, stacked in priority order. Install just this one. | 62.8 MB |
+| <img src="assets/icon-normals.png" width="40"> | **Normals 2.2.1** | 33,101 `_n` + 29,232 `_s`, paired to the albedo resolution in your pack stack | 60.9 MB |
+| <img src="assets/icon-metals.png" width="40"> | **Metals 2.2.1** | 5,167 `_s` for metal surface properties | 3.7 MB |
+| <img src="assets/icon-emissive.png" width="40"> | **Emissive 3.2.1** | 969 `_s` for indicator lights, screens, hatch accents and light strips | 0.5 MB |
 
 Use **Full** unless you want to toggle one layer independently. For a modular installation, arrange the packs from highest to lowest priority as `Emissive → Metals → Normals` (see [docs/load-order.md](docs/load-order.md)).
 
@@ -40,9 +40,11 @@ Use **Full** unless you want to toggle one layer independently. For a modular in
 
 The released maps use the resolutions of the Modernity stack at build time. Check dimensions before using other albedo packs.
 
+This corrective build uses the 32× S2X albedo. Leave `Modernity32x-Restore-v1.zip` disabled because it overrides some matching paths with 16× animation layers.
+
 ## Install
 
-1. Download `Modernity-GTNH-LabPBR-Full-2.2.0.zip` from the [2.2.0 release](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.2.0) into `.minecraft/resourcepacks/`
+1. Download `Modernity-GTNH-LabPBR-Full-2.2.1.zip` from the [2.2.1 release](https://github.com/ImgoodWK/Modernity-GTNH-LabPBR/releases/tag/v2.2.1) into `.minecraft/resourcepacks/`
 2. Options → Resource Packs → disable older Full and modular packs. Enable the new Full **below** Modernity and other albedo packs.
 3. `F3+T` to reload
 

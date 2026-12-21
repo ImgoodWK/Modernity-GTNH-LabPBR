@@ -13,6 +13,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 The modules are versioned independently so an issue report can be matched to the
 exact pack that produced it.
 
+## [2.2.1] — 2026-12-21
+
+A corrective release for the GTNH 2.9.3 client.
+
+- Rebuilt the Full stack against the 32× S2X albedo only. The optional
+  `Modernity32x-Restore-v1.zip` is no longer included in the build stack because
+  it overrides 244 matching block paths with incompatible dimensions.
+- Repaired 259 square GregTech-family CTM normal maps by computing each 2×2
+  atlas quadrant independently. GT++, GregTech and TecTech CTM seams are no
+  longer sampled across neighbouring tiles.
+- Verified 44 GT++ controller state pairs after removing the Restore/S2X
+  16×/32× collision. The centrifuge idle and active faces now resolve at 32×.
+- All 20 offline tests pass. The client was updated without deleting the
+  original Restore archive.
+
 ## [2.2.0] — 2026-12-21
 
 Built for GTNH 2.9.3-official. The [compatibility report](docs/compatibility-2.2.0.md)

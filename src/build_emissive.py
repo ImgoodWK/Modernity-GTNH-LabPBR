@@ -51,7 +51,6 @@ ALBEDO_PACKS = [
     'Modernity-GTNH-Dark-UI-2026-11-02.zip',
     'AE2-Dark-Mode.v.1.24.zip',
     'Modernity-32x-S2X-v2.zip',
-    'Modernity32x-Restore-v1.zip',
 ]
 METALFIX = os.path.join(ROOT, 'build', 'Metals.zip')
 PAIRED = os.path.join(ROOT, 'build', 'Normals.zip')
